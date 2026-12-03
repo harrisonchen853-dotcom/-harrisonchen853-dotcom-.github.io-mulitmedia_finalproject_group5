@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Section 4 | Audio Compression Technologies | Multimedia Learning Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
+    <h1>Section 4 | Audio Compression Technologies</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="requirements.html">Requirements</a>
+      <a href="github-guide.html">GitHub Guide</a>
+      <a href="resources.html">Resources</a>
+      <a href="contributions.html">Contributions</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Topic &amp; Author</h2>
+      <p>Section: Audio Compression Technologies | Name: 黃韋傑 | Student ID: 1140347</p>
+
+      <h2>Core Concepts</h2>
+      <p>
+        Before a computer can store sound, it has to turn analog sound waves into digital numbers (called PCM) through sampling and quantization, following the Nyquist sampling theorem. The problem is that uncompressed stereo music is huge—it runs at about 1280 kbps, which takes up roughly 96 MB for just 10 minutes. That is way too heavy for everyday storage or streaming. Audio compression fixes this by shrinking music streams down to about 128–320 kbps, and voice calls down to 8–64 kbps.
+      </p>
+      <p>
+        <strong>Lossy formats (MP3 and AAC)</strong> save space by cutting out repeated data and sounds our ears cannot really hear. First, the encoder splits the audio into different frequencies using filter banks or MDCT. Then, a <em>psychoacoustic model</em> figures out which quiet sounds are covered up by louder ones (auditory masking). The encoder hides quantization noise under this hearing threshold and packs the rest with Huffman coding. AAC is an upgrade over MP3—it has smarter joint stereo coding, 4-line Huffman coding, and Temporal Noise Shaping (TNS), so it usually sounds better at the same bitrate.
+      </p>
+      <p>
+        <strong>Opus and FLAC</strong> are built for different jobs. Opus is a modern lossy codec that mixes Linear Prediction (great for speech) with MDCT (great for music). It uses short frames (2.5–60 ms) and can smoothly adjust its bitrate from 6 to 510 kb/s, making it ideal for live calls and streaming. On the other hand, <strong>FLAC</strong> is <em>lossless</em>—it never throws away any audio data. It predicts each sample by looking back at up to 32 previous samples and stores the small difference using Rice coding, so playback restores 100% of the original PCM bits.
+      </p>
+
+      <h2>Concept Diagram</h2>
+      <figure>
+        <img src="images/audio-compression-flow.png" alt="Flowchart comparing lossy perceptual coding (MP3/AAC) and lossless predictive coding (FLAC)">
+        <figcaption>
+          Figure 1: How lossy perceptual coding (MP3/AAC) compares to lossless predictive coding (FLAC). Drawn by [Your English Name], based on concepts from Painter &amp; Spanias (2000), Brandenburg (1999), and IETF RFC 9639.
+        </figcaption>
+      </figure>
+
+      <h2>Codec Comparison</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>MP3 (MPEG-1/2 Layer-3)</th>
+            <th>AAC</th>
+            <th>Opus</th>
+            <th>FLAC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Type</strong></td>
+            <td>Lossy (perceptual)</td>
+            <td>Lossy (perceptual)</td>
+            <td>Lossy (hybrid speech &amp; music)</td>
+            <td>Lossless</td>
+          </tr>
+          <tr>
+            <td><strong>How It Works</strong></td>
+            <td>Filter bank, psychoacoustic masking, power-law quantization, nested loops, Huffman coding</td>
+            <td>Perceptual coding with flexible joint stereo, 4-line Huffman coding, and Temporal Noise Shaping (TNS)</td>
+            <td>Combines Linear Prediction (LP) for speech and MDCT for music</td>
+            <td>Predicts from up to 32 recent samples + Rice residual coding; lossless mid-side stereo</td>
+          </tr>
+          <tr>
+            <td><strong>Bitrate / Specs</strong></td>
+            <td>Variable bitrate, or fixed bitrate using buffer feedback</td>
+            <td>Example: Spotify Web Player uses 128 kbps (free) and 256 kbps (premium)</td>
+            <td>6 kb/s (voice) to 510 kb/s (high-quality stereo music); switches bitrates smoothly</td>
+            <td>1–8 channels, 1–1,048,575 Hz, 4–32 bit integer PCM (commonly 44.1 kHz / 16-bit CD audio)</td>
+          </tr>
+          <tr>
+            <td><strong>Frame Size &amp; Delay</strong></td>
+            <td>2–50 ms frames; fixed-rate buffers can add delay</td>
+            <td>TNS improves time resolution for sharp sounds</td>
+            <td>2.5, 5, 10, 20, 40, or 60 ms frames (up to 120 ms packets); very low delay for live calls</td>
+            <td>Built for exact PCM recovery; not made for non-PCM audio</td>
+          </tr>
+          <tr>
+            <td><strong>Pros &amp; Limits</strong></td>
+            <td>Hides noise well, but can cause high-frequency loss or pre-echoes</td>
+            <td>More flexible and efficient than MP3 at the same bitrate</td>
+            <td>Works across any bandwidth, handles packet loss well (with FEC), low overhead</td>
+            <td>Shrinks file size with zero quality loss</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Sources: Brandenburg (1999), Painter &amp; Spanias (2000), IETF RFC 6716 (2012), IETF RFC 7874 (2016), IETF RFC 9639 (2024), Spotify and Apple support pages.</p>
+
+      <h2>Real-World Applications</h2>
+      <ol>
+        <li>
+          <strong>Music Streaming &amp; Bluetooth Limits:</strong> Streaming apps pick codecs based on your internet speed and headphones. For example, Spotify's web player uses lossy AAC (128 kbps for free users, 256 kbps for premium) to save bandwidth. Apple Music offers lossless audio (ALAC) up to 24-bit/192 kHz, but if you listen on Bluetooth headphones, it still drops back to lossy AAC because Bluetooth has limited bandwidth.<br>
+          Sources: <a href="https://support.spotify.com/tw/article/audio-quality/" target="_blank">Spotify Audio Quality</a>, <a href="https://support.apple.com/en-us/118295" target="_blank">Apple Music Lossless Support</a>.
+        </li>
+        <li>
+          <strong>Browser Voice &amp; Video Calls (WebRTC):</strong> Web apps like Google Meet and Discord need super low delay and must keep working even when your internet drops packets. Under IETF RFC 7874, all WebRTC browsers are required to support Opus, which keeps call delay low and uses in-band Forward Error Correction (FEC) to cover up lost packets.<br>
+          Sources: <a href="https://www.rfc-editor.org/info/rfc7874/" target="_blank">IETF RFC 7874 (2016)</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/WebRTC_codecs" target="_blank">MDN WebRTC Codecs Guide</a>.
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Further Reading: Annotated Resources</h2>
+      <p>Here are six reliable resources—including papers, official standards, videos, and live audio demos—that back up the ideas on this page.</p>
+      <ol>
+        <li>
+          <strong>Perceptual Coding of Digital Audio</strong> | Ted Painter &amp; Andreas Spanias (<em>Proceedings of the IEEE</em>) | Survey Paper, 2000 | <a href="https://doi.org/10.1109/5.842996" target="_blank">https://doi.org/10.1109/5.842996</a> | <em>Supports:</em> Psychoacoustic models, auditory masking, and lossy audio coding. | <em>Why open it:</em> This is the classic IEEE guide that clearly explains how codecs use the limits of human hearing to shrink audio files.
+        </li>
+        <li>
+          <strong>MP3 and AAC Explained</strong> | Karlheinz Brandenburg (Fraunhofer IIS) | Conference Paper (AES 17th), 1999 | <a href="https://www.iis.fraunhofer.de/content/dam/iis/de/doc/ame/conference/AES-17-Conference_mp3-and-AAC-explained_AES17.pdf" target="_blank">Fraunhofer IIS PDF</a> | <em>Supports:</em> MP3 quantization/Huffman coding, AAC upgrades (TNS, joint stereo), and artifacts like pre-echoes. | <em>Why open it:</em> Written by one of the creators of MP3, it is short, includes clear block diagrams, and makes it easy to see how AAC improved on MP3.
+        </li>
+        <li>
+          <strong>RFC 6716: Definition of the Opus Audio Codec</strong> | Jean-Marc Valin, Koen Vos &amp; Timothy B. Terriberry (IETF) | Technical Standard, 2012 | <a href="https://datatracker.ietf.org/doc/html/rfc6716" target="_blank">https://datatracker.ietf.org/doc/html/rfc6716</a> | <em>Supports:</em> Hybrid LP + MDCT coding, 6–510 kb/s bitrate range, and 2.5–60 ms frame sizes. | <em>Why open it:</em> The official Opus standard; its overview explains how one single codec can handle both low-bitrate voice calls and high-quality music.
+        </li>
+        <li>
+          <strong>RFC 9639: Free Lossless Audio Codec (FLAC)</strong> | Martijn van Beurden &amp; Andrew Weaver (IETF) | Technical Standard, 2024 | <a href="https://www.rfc-editor.org/info/rfc9639/" target="_blank">https://www.rfc-editor.org/info/rfc9639/</a> | <em>Supports:</em> Lossless PCM compression, 32-sample short-term prediction, mid-side stereo, and Rice coding. | <em>Why open it:</em> The newest official standard for FLAC, which explains why audio needs predictive coding instead of regular ZIP-style compression.
+        </li>
+        <li>
+          <strong>Xiph.Org Video Presentations (Episodes 1 &amp; 2)</strong> | Christopher "Monty" Montgomery (Xiph.Org Foundation) | Educational Videos, 2010–2013 | <a href="https://xiph.org/video/" target="_blank">https://xiph.org/video/</a> | <em>Supports:</em> Sampling basics, quantization, bit depth, and analog signal recovery. | <em>Why open it:</em> Uses real oscilloscopes to bust the common myth that digital audio turns smooth sound waves into jagged stair-steps.
+        </li>
+        <li>
+          <strong>Opus Codec Examples</strong> | Xiph.Org Foundation / Opus Team | Interactive Audio Demo, ongoing | <a href="https://opus-codec.org/examples/" target="_blank">https://opus-codec.org/examples/</a> | <em>Supports:</em> How bitrates affect sound quality, smooth bitrate switching, and packet-loss recovery. | <em>Why open it:</em> Lets you play and compare real audio clips side by side so you can actually hear the difference yourself.
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>How This Connects to Other Sections</h2>
+      <ul>
+        <li>
+          <a href="section-1.html">Section 1: Compression Fundamentals</a> — The Huffman coding in MP3/AAC and Rice coding in FLAC all rely on the basic ideas of removing redundancy, entropy coding, and lossy vs. lossless compression explained in Section 1.
+        </li>
+        <li>
+          <a href="section-5.html">Section 5: Comparison of Compression Technologies</a> — While this page focuses on how audio codecs work, Section 5 zooms out to compare audio, image, and video formats in terms of file size, computing power, and compatibility.
+        </li>
+      </ul>
+
+      <h2>Learning Reflection</h2>
+      <p>
+        Working on this page helped me see that lossy compression isn't just about making audio sound worse—it smartly removes sounds our ears cannot hear using psychoacoustic models. Lossless formats like FLAC take a different route by predicting nearby samples and keeping the exact differences. Before this project, I used to think digital sampling turned smooth sound waves into blocky "stair-step" shapes, but watching Xiph.Org's oscilloscope demo cleared that up. I also learned from Brandenburg (1999) that lossy coders have limits, like pre-echoes and high-frequency loss. Finally, checking IETF RFC 9639 confirmed something surprising: when FLAC shifts the sum of left and right channels right by 1 bit during mid-side stereo coding, no data is lost because the side channel lets the decoder recover the exact odd or even value.
+      </p>
+
+      <h2>AI and Source Use</h2>
+      <p>
+        I used Gemini to help organize my outline, compare notes with our class slides, refine my English wording, and format the HTML page. Every technical fact, bitrate number, application example, and URL was double-checked directly against the cited IEEE, AES, IETF RFC, and official platform pages.
+      </p>
+    </section>
+  </main>
+
+  <footer>Multimedia Learning Hub Final Project · Section 4: Audio Compression Technologies</footer>
+</body>
+</html>
