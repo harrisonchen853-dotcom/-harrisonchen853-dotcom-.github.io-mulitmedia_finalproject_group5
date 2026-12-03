@@ -3,6 +3,6 @@
 ## 1. Compression Fundamentals
 ## 2. Image Compression Technologies
 ## 3. Video Compression Technologies
-- [Section 4: Audio Compression Technologies](https://harrisonchen853-dotcom.github.io/-harrisonchen853-dotcom-.github.io-mulitmedia_finalproject_group5/section-4.html)
+- [4: Audio Compression Technologies](https://harrisonchen853-dotcom.github.io/-harrisonchen853-dotcom-.github.io-mulitmedia_finalproject_group5/section-4.html)
 ## 5. Compression of Compression Technologies
 ## 6. Applications and Emerging Developments
