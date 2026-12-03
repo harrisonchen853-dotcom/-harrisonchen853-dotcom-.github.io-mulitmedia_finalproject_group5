@@ -24,7 +24,7 @@
 
       <h2>Core Concepts</h2>
       <p>
-        Before a computer can store sound, it has to turn analog sound waves into digital numbers (called PCM) through sampling and quantization, following the Nyquist sampling theorem. The problem is that Uncompressed CD-quality stereo audio (44.1 kHz, 16-bit) requires approximately 1411.2 kbps, taking up about 105.8 MB for 10 minutes. That is way too heavy for everyday storage or streaming. Audio compression fixes this by shrinking music streams down to about 128–320 kbps, and voice calls down to 8–64 kbps.
+        Before a computer can store sound, it has to turn analog sound waves into digital numbers (called PCM) through sampling and quantization, following the Nyquist sampling theorem. The problem is that uncompressed CD-quality stereo audio (44.1 kHz, 16-bit) requires approximately 1411.2 kbps, taking up about 105.8 MB for 10 minutes. That is way too heavy for everyday storage or streaming. Audio compression fixes this by shrinking music streams down to about 128–320 kbps, and voice calls down to 8–64 kbps.
       </p>
       <p>
         <strong>Lossy formats (MP3 and AAC)</strong> save space by cutting out repeated data and sounds our ears cannot really hear. First, the encoder splits the audio into different frequencies using filter banks or MDCT. Then, a <em>psychoacoustic model</em> figures out which quiet sounds are covered up by louder ones (auditory masking). The encoder hides quantization noise under this hearing threshold and packs the rest with Huffman coding. AAC is an upgrade over MP3—it has smarter joint stereo coding, 4-line Huffman coding, and Temporal Noise Shaping (TNS), so it usually sounds better at the same bitrate.
