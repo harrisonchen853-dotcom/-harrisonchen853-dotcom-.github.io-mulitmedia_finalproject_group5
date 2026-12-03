@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4. Audio Compression Technologies</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; line-height: 1.65; max-width: 880px; margin: 40px auto; padding: 0 20px; color: #222; }
+    nav { background: #f4f6f8; padding: 12px 16px; border-radius: 6px; margin-bottom: 28px; }
+    nav a { margin-right: 16px; text-decoration: none; color: #0b5394; font-weight: bold; }
+    h1, h2 { color: #1a365d; border-bottom: 1px solid #ddd; padding-bottom: 6px; margin-top: 32px; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.95em; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: left; vertical-align: top; }
+    th { background-color: #eef3f8; }
+    figure { margin: 24px 0; text-align: center; }
+    figure img { max-width: 100%; height: auto; border: 1px solid #ddd; }
+    figcaption { font-size: 0.9em; color: #555; margin-top: 8px; }
+    .meta { color: #555; font-size: 0.95em; }
+    .resource-list li { margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+
+  <!-- Site Navigation (Check filenames with your teammates) -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="section-1.html">1. Fundamentals</a>
+    <a href="section-2.html">2. Image</a>
+    <a href="section-3.html">3. Video</a>
+    <a href="section-4.html">4. Audio</a>
+    <a href="section-5.html">5. Comparison</a>
+    <a href="section-6.html">6. Applications</a>
+    <a href="resources.html">Resources</a>
+    <a href="contributions.html">Contributions</a>
+  </nav>
+
+  <!-- 1. Title and Ownership -->
+  <h1>4. Audio Compression Technologies</h1>
+  <p class="meta">
+    <strong>Author:</strong> 黃韋傑 | <strong>Student ID:</strong> 1140347 | <strong>Section:</strong> Topic #1 – Section 4
+  </p>
+
+  <!-- 2. Original Explanation (Target ~300–450 words here) -->
+  <h2>Core Concepts</h2>
+  <p>
+    [Write 1 short paragraph explaining digital audio sampling basics, quantization, and PCM representation in your own words, citing Xiph.Org and RFC 9639.]
+  </p>
+  <p>
+    [Write 1 short paragraph explaining lossy perceptual coding (MP3 and AAC)—how encoders exploit both perceptual irrelevancies via psychoacoustic masking and statistical redundancies.]
+    These statistical redundancy removal techniques and entropy coding steps (such as Huffman and Rice coding) directly build on the lossless and lossy encoding principles introduced in
+    <a href="section-1.html">Section 1: Compression Fundamentals</a>.
+  </p>
+  <p>
+    [Write 1 short paragraph contrasting Opus (hybrid LP + MDCT low-latency lossy coding across 6–510 kb/s) with FLAC (lossless short-term prediction up to 32 samples plus Rice residual coding).]
+  </p>
+
+  <!-- 3. Student-Created Illustration -->
+  <h2>Audio Compression Workflow</h2>
+  <figure>
+    <img src="images/audio-compression-flow.png" alt="Comparison diagram of lossy perceptual audio coding versus lossless predictive audio coding">
+    <figcaption>
+      Figure 1: Lossy perceptual coding (MP3/AAC) vs. lossless predictive coding (FLAC). Original diagram created by [Your Name], conceptually adapted from Painter &amp; Spanias (2000), Brandenburg (1999), and IETF RFC 9639.
+    </figcaption>
+  </figure>
+
+  <!-- 4. Structured Synthesis (Comparison Table) -->
+  <h2>Comparison of Major Audio Codecs</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>MP3 (MPEG-1/2 Layer-3)</th>
+        <th>AAC</th>
+        <th>Opus</th>
+        <th>FLAC</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Compression Type</strong></td>
+        <td>Lossy (perceptual coding)</td>
+        <td>Lossy (perceptual coding)</td>
+        <td>Lossy (hybrid speech &amp; audio coding)</td>
+        <td>Lossless</td>
+      </tr>
+      <tr>
+        <td><strong>Core Mechanism</strong></td>
+        <td>Filter bank, psychoacoustic masking (critical bands), power-law quantizer, nested iteration loops, Huffman coding</td>
+        <td>Perceptual coding with more flexible joint stereo (mid/side &amp; intensity), quadruple Huffman coding, Temporal Noise Shaping (TNS), and optional prediction</td>
+        <td>Combines Linear Prediction (LP) and Modified Discrete Cosine Transform (MDCT) for both speech and music</td>
+        <td>Exploits very short-term sample correlation (up to 32 samples); uses Verbatim, Constant, Fixed, or Linear prediction + Rice residual coding; lossless mid-side stereo</td>
+      </tr>
+      <tr>
+        <td><strong>Bitrate / Supported Specs</strong></td>
+        <td>Variable rate or fixed rate via buffer feedback</td>
+        <td>Example streaming rates: 128 kbps (free) / 256 kbps (premium) on Spotify Web Player</td>
+        <td>6 kb/s (narrowband speech) to 510 kb/s (high-quality stereo music); seamless dynamic bitrate &amp; bandwidth switching</td>
+        <td>1–8 channels, 1–1,048,575 Hz, 4–32 bits signed integer PCM (typically optimized for 2-ch, 44.1 kHz, 16-bit CD audio)</td>
+      </tr>
+      <tr>
+        <td><strong>Frame Size &amp; Latency</strong></td>
+        <td>General perceptual coders split audio into 2–50 ms frames; buffer feedback for fixed rates introduces delay</td>
+        <td>Temporal Noise Shaping (TNS) improves effective time resolution of the filter bank</td>
+        <td>2.5, 5, 10, 20, 40, or 60 ms frames (combinable up to 120 ms packets); suited for low-latency real-time audio</td>
+        <td>Focused on bit-exact PCM reconstruction; unsuitable for non-PCM audio</td>
+      </tr>
+      <tr>
+        <td><strong>Notable Traits / Artifacts</strong></td>
+        <td>Hides quantization noise below masking threshold; can exhibit time-varying high-frequency loss and preechoes</td>
+        <td>Higher coding flexibility and efficiency over MP3 in stereo coding, Huffman tables, and time-domain noise shaping</td>
+        <td>Any Opus decoder can decode any bandwidth; supports packet-loss resilience (including FEC) and low header overhead</td>
+        <td>Reduces storage size with zero information loss</td>
+      </tr>
+      <tr>
+        <td><strong>Primary Sources</strong></td>
+        <td>Brandenburg (1999); Painter &amp; Spanias (2000)</td>
+        <td>Brandenburg (1999); Spotify &amp; Apple documentation</td>
+        <td>IETF RFC 6716 (2012); Opus Examples; IETF RFC 7874 (2016)</td>
+        <td>IETF RFC 9639 (2024)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    To see how these audio codecs compare against image and video formats in terms of file size, computational cost, and interoperability, continue to
+    <a href="section-5.html">Section 5: Comparison of Compression Technologies</a>.
+  </p>
+
+  <!-- 5. Real-World Applications -->
+  <h2>Real-World Applications</h2>
+  <ul>
+    <li>
+      <strong>Music Streaming Tiers and Bluetooth Delivery:</strong> Streaming services balance audio quality against bandwidth and hardware limits. Spotify's web player delivers lossy AAC at 128 kbps (free) and 256 kbps (premium), while Apple Music offers lossless audio (ALAC) up to 24-bit/192 kHz but falls back to lossy AAC over Bluetooth connections due to bandwidth constraints.
+      Sources: <a href="https://support.spotify.com/tw/article/audio-quality/" target="_blank">Spotify Audio Quality</a>; <a href="https://support.apple.com/en-us/118295" target="_blank">Apple Lossless Audio Support</a>.
+    </li>
+    <li>
+      <strong>Browser-Based Real-Time Communication (WebRTC):</strong> Video conferencing and voice apps running in web browsers require low latency and resilience to packet loss. Under IETF RFC 7874, all WebRTC-compliant browsers are required to support Opus, enabling low-latency voice and music transmission with in-band Forward Error Correction (FEC).
+      Sources: <a href="https://www.rfc-editor.org/info/rfc7874/" target="_blank">IETF RFC 7874</a>; <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/WebRTC_codecs" target="_blank">MDN WebRTC Codecs Guide</a>.
+    </li>
+  </ul>
+
+  <!-- 6. Annotated External Resources -->
+  <h2>Annotated External Resources</h2>
+  <ol class="resource-list">
+    <li>
+      <strong>Perceptual Coding of Digital Audio</strong> — Ted Painter &amp; Andreas Spanias (<em>Proceedings of the IEEE</em>, Survey Paper, 2000)<br>
+      DOI: <a href="https://doi.org/10.1109/5.842996" target="_blank">https://doi.org/10.1109/5.842996</a><br>
+      <em>Supports:</em> Perceptual irrelevancy, statistical redundancy, psychoacoustic masking models, and MDCT filter banks.<br>
+      <em>Why open it:</em> This foundational IEEE survey explains how human auditory masking enables transparent lossy compression and covers subjective evaluation standards such as ITU-R BS.1116.
+    </li>
+    <li>
+      <strong>MP3 and AAC Explained</strong> — Karlheinz Brandenburg (Fraunhofer IIS, AES 17th Conference Paper, 1999)<br>
+      URL: <a href="https://www.iis.fraunhofer.de/content/dam/iis/de/doc/ame/conference/AES-17-Conference_mp3-and-AAC-explained_AES17.pdf" target="_blank">Fraunhofer IIS PDF</a><br>
+      <em>Supports:</em> MP3 Layer-3 quantization/Huffman coding, AAC improvements (TNS, flexible joint stereo), and compression artifacts like preechoes.<br>
+      <em>Why open it:</em> Written by a key developer of MP3, this concise technical paper clearly contrasts MP3 and AAC architectures and explains why time-varying bandwidth loss sounds distracting.
+    </li>
+    <li>
+      <strong>RFC 6716: Definition of the Opus Audio Codec</strong> — Jean-Marc Valin, Koen Vos, &amp; Timothy B. Terriberry (IETF Proposed Standard, 2012)<br>
+      URL: <a href="https://datatracker.ietf.org/doc/html/rfc6716" target="_blank">https://datatracker.ietf.org/doc/html/rfc6716</a><br>
+      <em>Supports:</em> Hybrid LP + MDCT coding, 6–510 kb/s bitrate range, 2.5–60 ms frame sizes, and universal bandwidth decoding.<br>
+      <em>Why open it:</em> As the official specification for Opus, its overview sections explain how one codec efficiently handles both low-bitrate speech and high-quality stereo music.
+    </li>
+    <li>
+      <strong>RFC 9639: Free Lossless Audio Codec (FLAC)</strong> — Martijn van Beurden &amp; Andrew Weaver (IETF Standards Track, 2024)<br>
+      URL: <a href="https://www.rfc-editor.org/info/rfc9639/" target="_blank">https://www.rfc-editor.org/info/rfc9639/</a><br>
+      <em>Supports:</em> Lossless PCM compression, short-term linear/fixed prediction, lossless mid-side stereo, and Rice residual coding.<br>
+      <em>Why open it:</em> This official IETF standard clearly explains why audio requires short-term predictive coding rather than general-purpose dictionary compression, and details how bit-exact reconstruction works.
+    </li>
+    <li>
+      <strong>Xiph.Org Video Presentations (Episodes 1 &amp; 2: Digital Media Primer &amp; Digital Show &amp; Tell)</strong> — Christopher "Monty" Montgomery (Xiph.Org Foundation, Educational Videos, 2010–2013)<br>
+      URL: <a href="https://xiph.org/video/" target="_blank">https://xiph.org/video/</a><br>
+      <em>Supports:</em> Sampling, quantization, dither, and band-limiting in digital audio.<br>
+      <em>Why open it:</em> Demonstrates real digital audio behavior using vintage test equipment, helping learners build an accurate physical intuition for sampling and quantization.
+    </li>
+    <li>
+      <strong>Opus Codec Examples</strong> — Xiph.Org Foundation / Opus Team (Interactive Audio Demonstration, ongoing)<br>
+      URL: <a href="https://opus-codec.org/examples/" target="_blank">https://opus-codec.org/examples/</a><br>
+      <em>Supports:</em> Bitrate impact on speech/music quality, seamless bitrate scalability (8–64 kb/s), and packet-loss resilience (30% loss with FEC).<br>
+      <em>Why open it:</em> Provides side-by-side playable audio samples so learners can directly hear how bitrate changes and packet loss affect compressed audio.
+    </li>
+  </ol>
+
+  <!-- 7. Learning Reflection (Target ~100–150 words) -->
+  <h2>Learning Reflection</h2>
+  <p>
+    [Write 100–150 words covering: (1) your key learning takeaways about lossy vs. lossless audio compression, (2) one limitation or misconception—such as preechoes/time-varying high-frequency loss in Brandenburg (1999) or common sampling misconceptions in Xiph.Org, and (3) one verified technical claim with its source—such as FLAC's lossless mid-side 1-bit right shift in IETF RFC 9639.]
+  </p>
+
+  <!-- 8. AI and Source Use -->
+  <h2>AI and Source Use</h2>
+  <p>
+    [Briefly state which AI tools you used and for what purpose—e.g., structuring the HTML layout, outlining sections, and refining English phrasing. Confirm that all technical claims, specifications, and references were verified directly against the cited IEEE, AES, and IETF primary sources.]
+  </p>
+
+</body>
+</html>
