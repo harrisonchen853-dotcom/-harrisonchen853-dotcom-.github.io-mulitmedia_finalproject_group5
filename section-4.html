@@ -70,13 +70,13 @@
           <tr>
             <td><strong>Bitrate / Specs</strong></td>
             <td>Variable bitrate, or fixed bitrate using buffer feedback</td>
-            <td>Example: Spotify Web Player uses 128 kbps (free) and 256 kbps (premium)</td>
+            <td>Flexible bitrates (e.g., Spotify Web Player uses 128 kbps for free and 256 kbps for premium)</td>
             <td>6 kb/s (voice) to 510 kb/s (high-quality stereo music); switches bitrates smoothly</td>
             <td>1–8 channels, 1–1,048,575 Hz, 4–32 bit integer PCM (commonly 44.1 kHz / 16-bit CD audio)</td>
           </tr>
           <tr>
             <td><strong>Frame Size &amp; Delay</strong></td>
-            <td>2–50 ms frames; fixed-rate buffers can add delay</td>
+            <td>Fixed-length frames (perceptual coders typically use 2–50 ms); fixed-rate buffers can add delay</td>
             <td>TNS improves time resolution for sharp sounds</td>
             <td>2.5, 5, 10, 20, 40, or 60 ms frames (up to 120 ms packets); very low delay for live calls</td>
             <td>Built for exact PCM recovery; not made for non-PCM audio</td>
