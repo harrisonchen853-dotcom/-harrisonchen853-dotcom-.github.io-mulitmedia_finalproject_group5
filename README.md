@@ -4,12 +4,14 @@
 ### Topic
 ### learning objectives
 ### members
--1140312
--1140329
--1140337
--1140347
--1140350
--1140353
+
+- 1140312
+- 1140329
+- 1140337
+- 1140347
+- 1140350
+- 1140353
+  
 ### navigation
 ##  [1. Compression Fundamentals](https://harrisonchen853-dotcom.github.io/-harrisonchen853-dotcom-.github.io-mulitmedia_finalproject_group5/compression_fundamentals.html)
 ## 2. Image Compression Technologies
