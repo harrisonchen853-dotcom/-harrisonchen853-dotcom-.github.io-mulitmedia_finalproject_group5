@@ -1,9 +1,9 @@
 # mulitmedia_finalproject_group5
 # Mulitmedia_Compression
-## Topic, learning objectives, members, navigation
+## Topic, Learning objectives, Members, Navigation
 ### Topic
-### learning objectives
-### members
+### Learning objectives
+### Members
 
 - 1140312
 - 1140329
@@ -12,7 +12,7 @@
 - 1140350
 - 1140353
   
-### navigation
+### Navigation
 ##  [1. Compression Fundamentals](https://harrisonchen853-dotcom.github.io/-harrisonchen853-dotcom-.github.io-mulitmedia_finalproject_group5/compression_fundamental.html)
 ## 2. Image Compression Technologies
 ## 3. Video Compression Technologies
