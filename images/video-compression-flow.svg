@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740" role="img" aria-label="Hybrid video coding workflow and I, P, B frame inter-frame prediction diagram">
+  <defs>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1200" height="740" fill="#ffffff"/>
+
+  <!-- ================= TOP PANEL: HYBRID VIDEO CODING WORKFLOW ================= -->
+  <rect x="30" y="24" width="1140" height="356" rx="10" fill="#162234" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="600" y="58" text-anchor="middle" fill="#38bdf8" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" font-weight="700">
+    Hybrid Video Coding Workflow (H.264/AVC, H.265/HEVC, AV1)
+  </text>
+
+  <!-- Main encoding pipeline boxes -->
+  <!-- Box 1: Raw Video -->
+  <rect x="60" y="95" width="150" height="96" rx="6" fill="#1e3a5f" stroke="#38bdf8" stroke-width="2"/>
+  <text x="135" y="128" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="15" font-weight="700">Raw Video</text>
+  <text x="135" y="150" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13">Uncompressed</text>
+  <text x="135" y="169" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13">Frames (YUV)</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="210" y1="143" x2="246" y2="143" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Box 2: Prediction -->
+  <rect x="250" y="88" width="185" height="110" rx="6" fill="#14453d" stroke="#34d399" stroke-width="2.2"/>
+  <text x="342" y="116" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="15" font-weight="700">Intra / Inter</text>
+  <text x="342" y="136" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="15" font-weight="700">Prediction</text>
+  <text x="342" y="159" text-anchor="middle" fill="#a7f3d0" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12.5">Motion Estimation &amp;</text>
+  <text x="342" y="177" text-anchor="middle" fill="#a7f3d0" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12.5">Compensation (MVs)</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="435" y1="143" x2="471" y2="143" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Box 3: Residual -->
+  <rect x="475" y="95" width="145" height="96" rx="6" fill="#1e3a5f" stroke="#38bdf8" stroke-width="2"/>
+  <text x="547" y="128" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="15" font-weight="700">Residual</text>
+  <text x="547" y="150" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13">Original Frame</text>
+  <text x="547" y="169" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13">− Predicted</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="620" y1="143" x2="656" y2="143" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Box 4: Transform & Quantization -->
+  <rect x="660" y="88" width="165" height="110" rx="6" fill="#5c2d16" stroke="#f59e0b" stroke-width="2.2"/>
+  <text x="742" y="118" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="15" font-weight="700">Transform &amp;</text>
+  <text x="742" y="138" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="15" font-weight="700">Quantization</text>
+  <text x="742" y="161" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12.5">Integer DCT / ADST</text>
+  <text x="742" y="179" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12.5">(Lossy Step, Bitrate)</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="825" y1="143" x2="861" y2="143" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Box 5: Entropy Coding -->
+  <rect x="865" y="95" width="135" height="96" rx="6" fill="#1e3a5f" stroke="#38bdf8" stroke-width="2"/>
+  <text x="932" y="126" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="15" font-weight="700">Entropy</text>
+  <text x="932" y="146" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="15" font-weight="700">Coding</text>
+  <text x="932" y="169" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12.5">CABAC / Arith.</text>
+
+  <!-- Arrow 5 -> 6 -->
+  <line x1="1000" y1="143" x2="1031" y2="143" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Box 6: Bitstream -->
+  <rect x="1035" y="95" width="110" height="96" rx="6" fill="#1e3a5f" stroke="#38bdf8" stroke-width="2"/>
+  <text x="1090" y="130" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" font-weight="700">Compressed</text>
+  <text x="1090" y="150" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" font-weight="700">Bitstream</text>
+  <text x="1090" y="171" text-anchor="middle" fill="#93c5fd" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12">(MP4 / WebM)</text>
+
+  <!-- Motion Vectors bypass arrow to Entropy Coding -->
+  <path d="M 342 88 L 342 70 L 932 70 L 932 91" fill="none" stroke="#34d399" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrow-green)"/>
+  <rect x="530" y="59" width="215" height="22" rx="4" fill="#162234"/>
+  <text x="637" y="74" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12.5" font-weight="600">Motion Vectors &amp; Mode Info</text>
+
+  <!-- Reconstruction Feedback Loop -->
+  <!-- Down from Box 4 -->
+  <path d="M 742 198 L 742 252" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- Feedback Box A: Inverse Q/T + In-Loop Filters -->
+  <rect x="615" y="256" width="255" height="88" rx="6" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="742" y="285" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" font-weight="700">Inverse Quant. / Transform</text>
+  <text x="742" y="306" text-anchor="middle" fill="#a7f3d0" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13">+ In-Loop Filters</text>
+  <text x="742" y="326" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12">(Deblocking, SAO, CDEF)</text>
+
+  <!-- Arrow Feedback A -> B -->
+  <line x1="615" y1="300" x2="500" y2="300" stroke="#34d399" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- Feedback Box B: Decoded Picture Buffer -->
+  <rect x="250" y="256" width="246" height="88" rx="6" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="373" y="288" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" font-weight="700">Decoded Picture Buffer</text>
+  <text x="373" y="310" text-anchor="middle" fill="#a7f3d0" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12.5">(Reference Frames for</text>
+  <text x="373" y="328" text-anchor="middle" fill="#a7f3d0" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12.5">Inter-Frame Motion Search)</text>
+
+  <!-- Arrow Feedback B -> Box 2 -->
+  <path d="M 342 256 L 342 202" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="352" y="233" fill="#6ee7b7" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12">Reference</text>
+
+  <!-- ================= BOTTOM PANEL: PICTURE TYPES (GOP: I, P, B FRAMES) ================= -->
+  <rect x="30" y="402" width="1140" height="314" rx="10" fill="#162234" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="600" y="436" text-anchor="middle" fill="#fbbf24" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" font-weight="700">
+    Picture Types &amp; Inter-Frame Prediction in a Group of Pictures (GOP)
+  </text>
+
+  <!-- Prediction arcs (drawn above frame cards) -->
+  <!-- I1 -> P4 (forward prediction) -->
+  <path d="M 145 538 Q 370 448 595 538" fill="none" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+  <rect x="315" y="466" width="115" height="22" rx="4" fill="#162234"/>
+  <text x="372" y="481" text-anchor="middle" fill="#93c5fd" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12.5" font-weight="600">Forward Pred.</text>
+
+  <!-- P4 -> P7 (forward prediction) -->
+  <path d="M 605 538 Q 830 448 1055 538" fill="none" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+  <rect x="775" y="466" width="115" height="22" rx="4" fill="#162234"/>
+  <text x="832" y="481" text-anchor="middle" fill="#93c5fd" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12.5" font-weight="600">Forward Pred.</text>
+
+  <!-- I1 -> B2 and P4 -> B2 -->
+  <path d="M 162 538 Q 225 495 288 538" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-amber)"/>
+  <path d="M 580 538 Q 445 492 312 538" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-amber)"/>
+
+  <!-- I1 -> B3 and P4 -> B3 -->
+  <path d="M 175 538 Q 305 504 435 538" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-amber)"/>
+  <path d="M 590 538 Q 525 502 462 538" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-amber)"/>
+
+  <!-- P4 -> B5 and P7 -> B5 -->
+  <path d="M 622 538 Q 685 495 748 538" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-amber)"/>
+  <path d="M 1040 538 Q 905 492 772 538" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-amber)"/>
+
+  <!-- P4 -> B6 and P7 -> B6 -->
+  <path d="M 635 538 Q 765 504 895 538" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-amber)"/>
+  <path d="M 1050 538 Q 985 502 922 538" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-amber)"/>
+
+  <!-- Frame Cards -->
+  <!-- I1 -->
+  <rect x="85" y="542" width="120" height="92" rx="8" fill="#7c2d12" stroke="#fb923c" stroke-width="2.5"/>
+  <text x="145" y="575" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="22" font-weight="700">I-Frame</text>
+  <text x="145" y="598" text-anchor="middle" fill="#fed7aa" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12.5">Intra-Coded</text>
+  <text x="145" y="618" text-anchor="middle" fill="#fdba74" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12">Largest · Keyframe</text>
+
+  <!-- B2 -->
+  <rect x="240" y="542" width="115" height="92" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="297" y="575" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" font-weight="700">B-Frame</text>
+  <text x="297" y="598" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12.5">Bi-Directional</text>
+  <text x="297" y="618" text-anchor="middle" fill="#fcd34d" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12">Smallest Size</text>
+
+  <!-- B3 -->
+  <rect x="390" y="542" width="115" height="92" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="447" y="575" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" font-weight="700">B-Frame</text>
+  <text x="447" y="598" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12.5">Bi-Directional</text>
+  <text x="447" y="618" text-anchor="middle" fill="#fcd34d" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12">Smallest Size</text>
+
+  <!-- P4 -->
+  <rect x="540" y="542" width="120" height="92" rx="8" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2.5"/>
+  <text x="600" y="575" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="22" font-weight="700">P-Frame</text>
+  <text x="600" y="598" text-anchor="middle" fill="#bfdbfe" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12.5">Predicted (Past)</text>
+  <text x="600" y="618" text-anchor="middle" fill="#93c5fd" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12">Medium Size</text>
+
+  <!-- B5 -->
+  <rect x="695" y="542" width="115" height="92" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="752" y="575" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" font-weight="700">B-Frame</text>
+  <text x="752" y="598" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12.5">Bi-Directional</text>
+  <text x="752" y="618" text-anchor="middle" fill="#fcd34d" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12">Smallest Size</text>
+
+  <!-- B6 -->
+  <rect x="845" y="542" width="115" height="92" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="902" y="575" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" font-weight="700">B-Frame</text>
+  <text x="902" y="598" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12.5">Bi-Directional</text>
+  <text x="902" y="618" text-anchor="middle" fill="#fcd34d" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12">Smallest Size</text>
+
+  <!-- P7 -->
+  <rect x="995" y="542" width="120" height="92" rx="8" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2.5"/>
+  <text x="1055" y="575" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="22" font-weight="700">P-Frame</text>
+  <text x="1055" y="598" text-anchor="middle" fill="#bfdbfe" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12.5">Predicted (Past)</text>
+  <text x="1055" y="618" text-anchor="middle" fill="#93c5fd" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12">Medium Size</text>
+
+  <!-- Bottom Legend / Display Order Note -->
+  <line x1="85" y1="664" x2="1115" y2="664" stroke="#334155" stroke-width="1.5"/>
+  <text x="600" y="692" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="14">
+    Display Order: I₁ → B₂ → B₃ → P₄ → B₅ → B₆ → P₇   |   Coding Order: I₁ → P₄ → B₂ → B₃ → P₇ → B₅ → B₆
+  </text>
+</svg>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Section 3 | Video Compression Technologies | Multimedia Learning Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
+    <h1>Section 3 | Video Compression Technologies</h1>
+    <nav>
+      <a href="./">Home</a>
+      <a href="resources.html">Resources</a>
+      <a href="contributions.html">Contributions</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Topic &amp; Author</h2>
+      <p>Section: Video Compression Technologies | Name: 林政勳 | Student ID: 1140337</p>
+
+      <h2>Core Concepts</h2>
+      <p>
+        Uncompressed digital video requires enormous bandwidth: a single 1080p stream at 30 frames per second (24-bit RGB) needs roughly 1.49 Gbps, or over 11 GB per minute. Modern video codecs shrink this by more than 100× into typical streaming <strong>bitrates</strong> of 3–8 Mbps (for 1080p) by exploiting both <em>spatial redundancy</em> within each frame and <em>temporal redundancy</em> across consecutive frames. Bitrate—measured in kbps or Mbps—directly governs the trade-off between file size, network bandwidth, and visual fidelity, whether controlled at a constant bitrate (CBR) or variable bitrate (VBR).
+      </p>
+      <p>
+        The key to video compression is <strong>inter-frame prediction</strong> using <strong>motion estimation and motion compensation</strong>. Because neighboring frames usually share the same background and slowly moving objects, the encoder divides each frame into blocks, searches previously decoded reference frames for the closest match, and records a compact <em>motion vector</em> plus the small pixel difference (<em>residual</em>). The residual then undergoes an integer transform (such as DCT), lossy quantization, and entropy coding (such as CABAC). Inside the encoder, an in-loop reconstruction path—with filters like Deblocking, Sample Adaptive Offset (SAO), or CDEF—keeps the encoder's reference buffer synchronized with the decoder.
+      </p>
+      <p>
+        To balance compression ratio and random access (seeking), frames are grouped into a Group of Pictures (GOP) using three <strong>picture types</strong>: <strong>I-frames</strong> (intra-coded keyframes decoded independently, largest size), <strong>P-frames</strong> (predicted forward from earlier reference frames, medium size), and <strong>B-frames</strong> (bi-directionally predicted from both past and future reference frames, smallest size). Across generations, <strong>H.264/AVC</strong> popularized variable block-size motion compensation (16×16 down to 4×4) and network-friendly NAL units; <strong>H.265/HEVC</strong> replaced 16×16 macroblocks with flexible 64×64 Coding Tree Units (CTUs) to target roughly 50% bitrate savings at similar perceptual quality; and <strong>AV1</strong> introduced royalty-free open coding with up to 128×128 superblocks, advanced motion models, and film grain synthesis for modern high-efficiency web streaming.
+      </p>
+
+      <h2>Concept Diagram</h2>
+      <figure>
+        <img src="images/video-compression-flow.svg" alt="Diagram of hybrid video coding workflow and I, P, B frame inter-frame prediction in a Group of Pictures" style="max-width: 860px; width: 100%; height: auto; display: block; margin: 0 auto;">
+        <figcaption>
+          Figure 1: Hybrid video coding workflow with in-loop reference reconstruction (top) and I/P/B inter-frame prediction inside a Group of Pictures (bottom). Created by 林政勳, synthesized from Wiegand et al. (2003), Sullivan et al. (2012), and Han et al. (2021).
+        </figcaption>
+      </figure>
+
+      <h2>Codec Comparison</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>H.264 / AVC</th>
+            <th>H.265 / HEVC</th>
+            <th>AV1</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Standard &amp; Release</strong></td>
+            <td>ITU-T H.264 / ISO/IEC 14496-10 (2003)</td>
+            <td>ITU-T H.265 / ISO/IEC 23008-2 (2013)</td>
+            <td>Alliance for Open Media / AOMedia (2018)</td>
+          </tr>
+          <tr>
+            <td><strong>Block Partitioning</strong></td>
+            <td>Fixed 16×16 macroblocks subdivided down to 4×4 blocks</td>
+            <td>Quadtree Coding Tree Units (CTUs) up to 64×64 pixels</td>
+            <td>Recursive 10-way partition superblocks up to 128×128 pixels</td>
+          </tr>
+          <tr>
+            <td><strong>Intra &amp; Inter Prediction</strong></td>
+            <td>9 intra modes; quarter-pel motion compensation; multi-frame reference</td>
+            <td>35 intra modes (33 angular + DC/Planar); 8-tap luma interpolation</td>
+            <td>56+ directional intra modes; warped motion, compound &amp; global motion</td>
+          </tr>
+          <tr>
+            <td><strong>Transform &amp; Entropy Coding</strong></td>
+            <td>4×4 / 8×8 integer DCT; CAVLC or CABAC</td>
+            <td>4×4 to 32×32 integer DCT/DST; redesigned high-throughput CABAC</td>
+            <td>Up to 64×64 hybrid DCT/ADST; multi-symbol arithmetic coding</td>
+          </tr>
+          <tr>
+            <td><strong>In-Loop Filtering</strong></td>
+            <td>Adaptive Deblocking Filter</td>
+            <td>Deblocking Filter + Sample Adaptive Offset (SAO)</td>
+            <td>Deblocking + CDEF + Loop Restoration + Film Grain Synthesis</td>
+          </tr>
+          <tr>
+            <td><strong>Bitrate Efficiency &amp; Complexity</strong></td>
+            <td>Baseline reference; fast encoding and universal hardware decode</td>
+            <td>~50% lower bitrate than H.264 at similar quality; higher encode cost</td>
+            <td>Further ~25–30% bitrate savings over HEVC/VP9 in VOD; highest encode cost</td>
+          </tr>
+          <tr>
+            <td><strong>Licensing &amp; Ecosystem</strong></td>
+            <td>Patented (widely licensed); universal browser, TV, and mobile support</td>
+            <td>Complex patent pools; strong in 4K UHD TVs, Blu-ray, and Apple HLS</td>
+            <td>Royalty-free; rapidly growing hardware decode on modern TVs, phones, and browsers</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Sources: Wiegand et al. (2003), Sullivan et al. (2012), Han et al. (2021), AOMedia AV1 Specification, and MDN Web Video Codec Guide.</p>
+
+      <h2>Real-World Applications</h2>
+      <ol>
+        <li>
+          <strong>4K HDR &amp; Adaptive Bitrate Streaming (Apple HLS Dual-Codec Delivery):</strong> Real streaming platforms rarely rely on a single video codec because older devices lack newer hardware decoders. Apple's official HLS Authoring Specification explicitly supports delivering both H.264/AVC (High Profile) for broad backward compatibility and H.265/HEVC (Main 10 Profile in fragmented MP4) for 4K Ultra HD and HDR (HDR10, HLG, Dolby Vision) streams within the same multivariant playlist, allowing each client to choose the most efficient stream it can decode.<br>
+          Sources: <a href="https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices" target="_blank">Apple HLS Authoring Specification</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs" target="_blank">MDN Web Video Codec Guide</a>.
+        </li>
+        <li>
+          <strong>Large-Scale Web Video Delivery &amp; Real-Time Conferencing (AV1 vs. H.264):</strong> High-volume streaming services such as YouTube and Netflix have deployed royalty-free AV1 across browsers, mobile apps, and smart TVs to cut transmission bitrates and reduce buffering on constrained networks—especially for high-resolution VOD where heavy one-time encoding pays off across millions of views. By contrast, real-time browser video calls (WebRTC) require ultra-low encoding latency and universal hardware support, so H.264 remains a mandatory/core interoperability codec alongside VP8/VP9 and emerging AV1 support.<br>
+          Sources: <a href="https://doi.org/10.1109/JPROC.2021.3058584" target="_blank">Han et al., Proc. IEEE (2021)</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/WebRTC_codecs" target="_blank">MDN WebRTC Codecs Guide</a>.
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Further Reading: Annotated Resources</h2>
+      <p>Below are six verified resources—including three landmark IEEE papers, an official codec specification, a visual hands-on tutorial, and official web documentation—that support the technical concepts on this page.</p>
+      <ol>
+        <li>
+          <strong>Overview of the H.264/AVC Video Coding Standard</strong> | Thomas Wiegand, Gary J. Sullivan, Gisle Bjøntegaard, &amp; Ajay Luthra (<em>IEEE Transactions on Circuits and Systems for Video Technology</em>) | Journal Paper, 2003 | <a href="https://doi.org/10.1109/TCSVT.2003.815165" target="_blank">https://doi.org/10.1109/TCSVT.2003.815165</a> | <em>Supports:</em> H.264/AVC architecture, variable block-size motion compensation, in-loop deblocking, CABAC/CAVLC, and the VCL/NAL separation. | <em>Why open it:</em> Written by the standard's core architects, it clearly explains the hybrid video coding blueprint that still underpins modern codecs.
+        </li>
+        <li>
+          <strong>Overview of the High Efficiency Video Coding (HEVC) Standard</strong> | Gary J. Sullivan, Jens-Rainer Ohm, Woo-Jin Han, &amp; Thomas Wiegand (<em>IEEE Transactions on Circuits and Systems for Video Technology</em>) | Journal Paper, 2012 | <a href="https://doi.org/10.1109/TCSVT.2012.2221191" target="_blank">https://doi.org/10.1109/TCSVT.2012.2221191</a> | <em>Supports:</em> H.265/HEVC 64×64 Coding Tree Units, 35 intra modes, SAO in-loop filtering, parallel Tiles/WPP, and ~50% bitrate reduction target. | <em>Why open it:</em> The definitive technical reference for understanding exactly how HEVC scales video compression for 4K Ultra HD content.
+        </li>
+        <li>
+          <strong>A Technical Overview of AV1</strong> | Jingning Han et al. (<em>Proceedings of the IEEE</em>) | Journal Paper, 2021 | <a href="https://doi.org/10.1109/JPROC.2021.3058584" target="_blank">https://doi.org/10.1109/JPROC.2021.3058584</a> | <em>Supports:</em> AV1 128×128 superblocks, warped/compound inter-frame prediction, CDEF filtering, film grain synthesis, and compression-complexity trade-offs. | <em>Why open it:</em> Provides a rigorous, peer-reviewed breakdown of how an open, royalty-free codec achieves top-tier streaming efficiency.
+        </li>
+        <li>
+          <strong>AV1 Bitstream &amp; Decoding Process Specification</strong> | Alliance for Open Media (AOMedia) | Official Technical Standard, 2019 (living web edition) | <a href="https://aomediacodec.github.io/av1-spec/" target="_blank">https://aomediacodec.github.io/av1-spec/</a> | <em>Supports:</em> Normative AV1 bitstream syntax, frame types, reference frame management, and exact decoding steps. | <em>Why open it:</em> Lets learners inspect a real, freely accessible industry specification without paywalls to see how video standards guarantee interoperable decoding.
+        </li>
+        <li>
+          <strong>Digital Video Introduction</strong> | Leandro Moreira (GitHub Open Educational Guide) | Interactive Visual Tutorial, ongoing | <a href="https://github.com/leandromoreira/digital_video_introduction" target="_blank">https://github.com/leandromoreira/digital_video_introduction</a> | <em>Supports:</em> Visual intuition for temporal redundancy, I/P/B frames, motion vectors, macroblocks, and practical FFmpeg codec comparisons. | <em>Why open it:</em> Uses step-by-step visual illustrations and real FFmpeg commands that make abstract motion compensation concepts easy to grasp.
+        </li>
+        <li>
+          <strong>Web Video Codec Guide</strong> | MDN Web Docs (Mozilla) | Official Technical Documentation, ongoing | <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs" target="_blank">https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs</a> | <em>Supports:</em> Practical browser support, container pairings (MP4/WebM), licensing differences, and bitrate/compatibility choices for H.264, HEVC, and AV1. | <em>Why open it:</em> Bridges theory and practice by showing web developers how to pick video codecs for real users and devices.
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>How This Connects to Other Sections</h2>
+      <ul>
+        <li>
+          <a href="compression_fundamental.html">Section 1: Compression Fundamentals</a> — Video codecs extend the core principles of temporal redundancy, lossy quantization, and entropy coding (such as CABAC and arithmetic coding) introduced in Section 1 across sequences of moving frames.
+        </li>
+        <li>
+          <a href="section-6.html">Section 6: Applications and Emerging Developments</a> — The bitrate efficiency, encoding complexity, and patent-licensing trade-offs among H.264, HEVC, and AV1 directly shape how platforms design adaptive bitrate (ABR) streaming ladders and adopt newer codecs in Section 6.
+        </li>
+      </ul>
+
+      <h2>Learning Reflection</h2>
+      <p>
+        Researching this page showed me that video compression achieves over 100× data reduction not by compressing each picture in isolation, but by tracking motion across time with inter-frame prediction, motion vectors, and I/P/B frame hierarchies. A common misconception I had before this project was that a higher bitrate always means better video quality; in fact, bitrate only makes sense when paired with the codec, since HEVC or AV1 can match H.264's visual quality at much lower bitrates. However, a key limitation of newer codecs is their steep encoding complexity and reliance on hardware decoders for smooth battery-friendly playback. By checking Sullivan et al. (2012) directly, I verified that HEVC replaces H.264's fixed 16×16 macroblocks with recursive quadtree Coding Tree Units up to 64×64 specifically to target a 50% bit-rate reduction at equivalent perceptual quality.
+      </p>
+
+      <h2>AI and Source Use</h2>
+      <p>
+        I used an AI assistant to help structure the webpage outline, refine English phrasing, and draft the SVG layout for Figure 1. Every technical definition, architectural parameter, DOI, and real-world deployment claim was verified directly against the cited IEEE papers, AOMedia specification, Apple Developer documentation, and MDN Web Docs.
+      </p>
+    </section>
+  </main>
+
+  <footer>Multimedia Learning Hub Final Project · Section 3: Video Compression Technologies</footer>
+</body>
+</html>
