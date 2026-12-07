@@ -11,7 +11,7 @@
     <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
     <h1>Section 6 | Applications and Emerging Developments</h1>
     <nav>
-      <a href="index.html">Home</a>
+      <a href="./">Home</a>
       <a href="resources.html">Resources</a>
       <a href="contributions.html">Contributions</a>
     </nav>
@@ -22,147 +22,154 @@
       <h2>Topic &amp; Author</h2>
       <p>Section: Applications and Emerging Developments | Name: 劉祥熙 | Student ID: 1140353</p>
 
-      <h2>Core Concepts</h2>
+      <h2>Core Concepts: Real-World Coverage</h2>
       <p>
-        <strong>Web Delivery &amp; Mobile Usage:</strong> Modern websites and mobile apps rely heavily on efficient multimedia compression to speed up page loads and conserve cellular data. On the web, modern image formats like <strong>WebP</strong> and <strong>AVIF</strong> have largely replaced older JPEG and PNG files, cutting file sizes by roughly 30%–50% at equivalent visual quality. For smartphones operating on fluctuating 4G/5G connections, compression algorithms must also balance bitrate reduction with low decoding complexity so devices can play media smoothly using hardware decoders without draining battery life.
+        <strong>1. Web Delivery:</strong> Modern websites and e-commerce platforms rely on efficient image and video compression to reduce page load times and bandwidth overhead. Next-generation web image formats such as <strong>WebP</strong> and <strong>AVIF</strong> have increasingly replaced legacy JPEG and PNG assets, reducing file sizes by roughly 30%–50% at equivalent visual quality while supporting transparency and progressive rendering across Content Delivery Networks (CDNs).
       </p>
       <p>
-        <strong>Adaptive Bitrate Streaming (ABR):</strong> Video platforms such as YouTube and Netflix cannot send a single fixed-bitrate video stream to every viewer because network speeds change constantly. Instead, they rely on <strong>Adaptive Bitrate Streaming (ABR)</strong> protocols, primarily <strong>HLS (HTTP Live Streaming)</strong> and <strong>MPEG-DASH</strong>. During encoding, the server generates multiple versions of the same video at different resolutions and bitrates (known as a <em>bitrate ladder</em>, e.g., 360p, 720p, 1080p, and 4K) and divides each stream into short 2–10 second segments. The client video player continuously measures download throughput and buffer occupancy, dynamically requesting higher- or lower-bitrate segments so playback adapts smoothly without buffering stalls.
+        <strong>2. Streaming &amp; Adaptive Bitrate Streaming (ABR) Explanation:</strong> On-demand and live video streaming services (such as YouTube and Netflix) cannot transmit a single fixed-bitrate video file to every viewer because real-world internet speeds fluctuate constantly. Instead, they use <strong>Adaptive Bitrate Streaming (ABR)</strong> protocols—primarily <strong>HLS (HTTP Live Streaming)</strong> and <strong>MPEG-DASH</strong>. During encoding, the server transcodes the source video into multiple resolution and bitrate tiers (called a <em>bitrate ladder</em>, e.g., 360p, 720p, 1080p, and 4K) and divides each tier into short 2–10 second segments. The client player continuously measures download throughput and buffer occupancy, dynamically switching between higher- or lower-bitrate segments to prevent buffering stalls.
       </p>
       <p>
-        <strong>Real-Time Communication &amp; Emerging Developments:</strong> Unlike on-demand video streaming, live video calls (Zoom, Google Meet, Discord) require ultra-low latency (typically under 150 ms) and packet-loss resilience, relying on WebRTC, the <strong>Opus</strong> audio codec, and <strong>Scalable Video Coding (SVC)</strong>. Meanwhile, emerging developments are pushing compression efficiency even further: royalty-free <strong>AV1</strong> and high-efficiency <strong>VVC (H.266)</strong> are becoming the new standards for 4K/8K and 360° video, while <strong>AI-driven neural compression</strong> (such as semantic face reconstruction and AI super-resolution) and <strong>MPEG Point Cloud Compression (PCC)</strong> are transforming video conferencing and AR/VR spatial media.
+        <strong>3. Mobile Usage:</strong> Smartphones operate over variable 4G/5G cellular connections with strict data caps and battery constraints. Mobile multimedia delivery therefore prioritizes high compression efficiency paired with low decoding complexity—relying on dedicated hardware decoders (SoC media engines) for formats like H.264, HEVC, and AV1 so devices can stream high-definition video smoothly without overheating or draining battery life.
+      </p>
+      <p>
+        <strong>4. Real-Time Communication:</strong> Interactive video conferencing and voice calls (such as Zoom, Google Meet, and Discord) cannot rely on large playback buffers because end-to-end delays above 150 ms disrupt conversation. Built on <strong>WebRTC</strong>, real-time communication pairs the low-latency <strong>Opus</strong> audio codec (with in-band Forward Error Correction) and Scalable Video Coding (SVC) to maintain smooth audio-video synchronization even under sudden packet loss.
+      </p>
+      <p>
+        <strong>5. Newer Codecs &amp; Sourced Current Developments:</strong> To handle 4K/8K ultra-HD video, 360° VR, and constrained mobile networks, newer codecs push compression far beyond legacy standards. Royalty-free <strong>AV1</strong> (Alliance for Open Media, 2018–present) cuts streaming bitrates by ~30% compared to VP9/HEVC, while <strong>VVC / H.266</strong> (Fraunhofer HHI / ITU-T, 2020) reduces bitrates by ~50% over HEVC for 4K/8K and panoramic video. Meanwhile, <strong>AI-driven neural compression</strong> (such as NVIDIA Maxine semantic face reconstruction) and <strong>MPEG Point Cloud Compression (PCC)</strong> represent current frontiers in ultra-low-bandwidth video calls and 3D spatial media.
       </p>
 
-      <h2>Concept Diagram</h2>
+      <h2>Adaptive Bitrate Streaming (ABR) Diagram</h2>
       <figure>
-        <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram illustrating Adaptive Bitrate Streaming (ABR) workflow from multi-bitrate encoding to dynamic client playback" style="max-width: 800px; width: 100%; height: auto; display: block; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
+        <svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram illustrating Adaptive Bitrate Streaming (ABR) workflow from multi-bitrate encoding to dynamic client playback" style="max-width: 860px; width: 100%; height: auto; display: block; margin: 0 auto; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
             </marker>
           </defs>
           <!-- Source -->
-          <rect x="24" y="105" width="135" height="90" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
-          <text x="91" y="142" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0f172a">Raw Source Video</text>
-          <text x="91" y="164" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">High-Bitrate Master</text>
+          <rect x="26" y="105" width="145" height="90" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+          <text x="98" y="142" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0f172a">Raw Source Video</text>
+          <text x="98" y="164" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">High-Bitrate Master</text>
 
           <!-- Arrows to Ladder -->
-          <line x1="159" y1="130" x2="225" y2="65" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
-          <line x1="159" y1="150" x2="225" y2="150" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
-          <line x1="159" y1="170" x2="225" y2="235" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <line x1="171" y1="130" x2="242" y2="65" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <line x1="171" y1="150" x2="242" y2="150" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <line x1="171" y1="170" x2="242" y2="235" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
 
           <!-- Bitrate Ladder -->
-          <rect x="232" y="30" width="210" height="58" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-          <text x="337" y="54" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">1080p / 4K Tier (High Bitrate)</text>
-          <text x="337" y="73" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1e40af">[Seg 1] [Seg 2] [Seg 3] ... (AV1 / HEVC)</text>
+          <rect x="250" y="30" width="230" height="58" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="365" y="54" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">1080p / 4K Tier (High Bitrate)</text>
+          <text x="365" y="73" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1e40af">[Seg 1] [Seg 2] [Seg 3] ... (AV1 / HEVC)</text>
 
-          <rect x="232" y="121" width="210" height="58" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
-          <text x="337" y="145" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0c4a6e">720p Tier (Medium Bitrate)</text>
-          <text x="337" y="164" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#0369a1">[Seg 1] [Seg 2] [Seg 3] ... (2–6s Chunks)</text>
+          <rect x="250" y="121" width="230" height="58" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="365" y="145" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0c4a6e">720p Tier (Medium Bitrate)</text>
+          <text x="365" y="164" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#0369a1">[Seg 1] [Seg 2] [Seg 3] ... (2–6s Chunks)</text>
 
-          <rect x="232" y="212" width="210" height="58" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-          <text x="337" y="236" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1e293b">360p Tier (Low Bitrate)</text>
-          <text x="337" y="255" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">[Seg 1] [Seg 2] [Seg 3] ... (Mobile Fallback)</text>
+          <rect x="250" y="212" width="230" height="58" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+          <text x="365" y="236" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1e293b">360p Tier (Low Bitrate)</text>
+          <text x="365" y="255" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">[Seg 1] [Seg 2] [Seg 3] ... (Mobile Fallback)</text>
 
           <!-- Arrows to Client -->
-          <line x1="442" y1="65" x2="522" y2="128" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
-          <line x1="442" y1="150" x2="522" y2="150" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)"/>
-          <line x1="442" y1="235" x2="522" y2="172" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+          <line x1="480" y1="65" x2="565" y2="128" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+          <line x1="480" y1="150" x2="565" y2="150" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)"/>
+          <line x1="480" y1="235" x2="565" y2="172" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
 
           <!-- Client ABR Player -->
-          <rect x="530" y="90" width="245" height="120" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
-          <text x="652" y="122" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#064e3b">Client ABR Player (HLS / DASH)</text>
-          <text x="652" y="145" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#065f46">1. Monitors real-time bandwidth &amp; buffer</text>
-          <text x="652" y="165" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#065f46">2. Switches quality tier per segment</text>
-          <text x="652" y="185" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#065f46">3. Plays seamlessly on Web &amp; Mobile</text>
+          <rect x="573" y="90" width="260" height="120" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+          <text x="703" y="122" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#064e3b">Client ABR Player (HLS / DASH)</text>
+          <text x="703" y="145" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#065f46">1. Monitors real-time bandwidth &amp; buffer</text>
+          <text x="703" y="165" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#065f46">2. Switches quality tier per segment</text>
+          <text x="703" y="185" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#065f46">3. Plays seamlessly on Web &amp; Mobile</text>
         </svg>
         <figcaption>
-          Figure 1: Adaptive Bitrate Streaming (ABR) workflow showing how source video is segmented into multiple bitrate tiers (HLS/MPEG-DASH) so client devices can dynamically switch quality based on real-time network conditions. Created by 劉祥熙, based on Cloudflare ABR documentation.
+          Figure 1: Adaptive Bitrate Streaming (ABR) workflow showing multi-bitrate video segmentation (HLS/MPEG-DASH) and dynamic quality switching on web and mobile clients. Created by 劉祥熙, synthesized from Cloudflare ABR documentation.
         </figcaption>
       </figure>
 
-      <h2>Emerging Codecs &amp; Technologies Comparison</h2>
+      <h2>Sourced Current Developments &amp; Newer Codecs</h2>
       <table>
         <thead>
           <tr>
-            <th>Feature</th>
-            <th>AV1</th>
-            <th>VVC (H.266)</th>
-            <th>WebP / AVIF</th>
-            <th>AI / Neural Compression</th>
+            <th>Technology / Standard</th>
+            <th>Developer &amp; Source</th>
+            <th>Key Compression Advancement</th>
+            <th>Primary Deployment Area</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Primary Use Case</strong></td>
-            <td>Web video streaming, mobile playback, WebRTC</td>
-            <td>4K/8K ultra-HD broadcast, HDR, 360° immersive video</td>
-            <td>Web images, UI graphics, social media thumbnails</td>
-            <td>Low-bandwidth video calls, AI super-resolution</td>
+            <td><strong>AV1</strong></td>
+            <td>Alliance for Open Media (<a href="https://aomedia.org/specifications/av1/" target="_blank">AOMedia Spec</a>)</td>
+            <td>Royalty-free video coding achieving ~30% bitrate savings over VP9 and HEVC at equal visual quality</td>
+            <td>Web video streaming (YouTube, Netflix), mobile playback, WebRTC</td>
           </tr>
           <tr>
-            <td><strong>Compression Efficiency</strong></td>
-            <td>~30% better than VP9 / HEVC at similar visual quality</td>
-            <td>~50% bitrate reduction over HEVC (H.265) for equal quality</td>
-            <td>30%–50% smaller than JPEG/PNG at comparable quality</td>
-            <td>Up to 90% bandwidth reduction for talking-head video</td>
+            <td><strong>VVC (H.266)</strong></td>
+            <td>Fraunhofer HHI / ITU-T (<a href="https://www.digitalmedia.fraunhofer.de/en/mediainformation/PM_2020/vvc-h266.html" target="_blank">Fraunhofer HHI Report</a>)</td>
+            <td>~50% data-rate reduction over HEVC (H.265) without compromising perceptual fidelity</td>
+            <td>4K/8K UHD broadcasting, HDR video, and 360° immersive media</td>
           </tr>
           <tr>
-            <td><strong>Licensing &amp; Cost</strong></td>
-            <td>Royalty-free (developed by Alliance for Open Media)</td>
-            <td>Patent-licensed (ITU-T / MPEG standard)</td>
-            <td>Royalty-free open web standards</td>
-            <td>Proprietary SDKs / research models (e.g., NVIDIA Maxine)</td>
+            <td><strong>WebP &amp; AVIF</strong></td>
+            <td>Google / AOMedia (<a href="https://developers.google.com/speed/webp" target="_blank">Google WebP Docs</a>)</td>
+            <td>30%–50% smaller image file sizes than JPEG/PNG with fast browser-native decoding</td>
+            <td>Web delivery, responsive mobile websites, social media</td>
           </tr>
           <tr>
-            <td><strong>Complexity &amp; Hardware</strong></td>
-            <td>High encoding complexity; widespread hardware decode on modern phones/GPUs</td>
-            <td>Very high computational complexity; emerging hardware support</td>
-            <td>Fast decoding across all major modern browsers</td>
-            <td>Requires dedicated GPU or mobile NPU inference</td>
+            <td><strong>AI / Neural Compression</strong></td>
+            <td>NVIDIA Research (<a href="https://developer.nvidia.com/blog/new-maxine-microservices-enhance-real-time-audio-and-video-effects-for-video-conferences-at-scale/" target="_blank">NVIDIA Maxine Blog</a>)</td>
+            <td>Transmits facial keypoints instead of full pixel frames and reconstructs video via neural networks (up to 90% bandwidth reduction)</td>
+            <td>Low-bandwidth real-time video conferencing and cloud rendering</td>
           </tr>
           <tr>
-            <td><strong>Current Adoption</strong></td>
-            <td>Mainstream on YouTube, Netflix, Chrome, Android, iOS</td>
-            <td>Early deployment in UHD TV broadcasting &amp; next-gen streaming</td>
-            <td>Standard across modern websites and e-commerce platforms</td>
-            <td>Rapidly growing in enterprise conferencing &amp; cloud gaming</td>
+            <td><strong>MPEG PCC (G-PCC / V-PCC)</strong></td>
+            <td>ISO/IEC MPEG (<a href="https://www.mpeg.org/standards/MPEG-I/9/" target="_blank">MPEG-I Standard</a>)</td>
+            <td>Compresses dense 3D point cloud coordinates and textures for volumetric media</td>
+            <td>AR/VR spatial computing and 3D telepresence</td>
           </tr>
         </tbody>
       </table>
-      <p>Sources: Alliance for Open Media (AOMedia), Fraunhofer HHI (H.266/VVC), Google Developers (WebP), and NVIDIA Technical Blog.</p>
 
-      <h2>Real-World Case Studies</h2>
+      <h2>Two Real-World Case Studies</h2>
       <ol>
         <li>
-          <strong>Case Study 1 — On-Demand Streaming &amp; Mobile Data Savings (Netflix &amp; YouTube with ABR + AV1):</strong> Streaming services deliver billions of hours of video daily across networks ranging from high-speed fiber to unstable mobile 4G/5G connections. By combining <strong>MPEG-DASH / HLS adaptive streaming</strong> with the royalty-free <strong>AV1</strong> codec, platforms dynamically step down resolution during network congestion to prevent buffering while delivering roughly 30% higher compression efficiency than older codecs—allowing mobile users to watch higher-definition video using less cellular data.<br>
-          Sources: <a href="https://www.cloudflare.com/learning/video/what-is-adaptive-bitrate-streaming/" target="_blank">Cloudflare ABR Guide</a>, <a href="https://aomedia.org/specifications/av1/" target="_blank">AOMedia AV1 Specification</a>.
+          <strong>Case Study 1 — Adaptive Streaming &amp; Mobile Data Efficiency (Netflix &amp; YouTube with ABR + AV1):</strong>
+          <ul>
+            <li><strong>Challenge:</strong> Delivering high-definition video globally across both fiber broadband and unstable 4G/5G mobile networks without buffering interruptions or excessive cellular data usage.</li>
+            <li><strong>Compression Solution:</strong> Platforms encode each title into a multi-resolution <strong>MPEG-DASH / HLS bitrate ladder</strong> using the royalty-free <strong>AV1</strong> codec. When a mobile user enters a weak-signal area, the ABR player seamlessly switches to a lower-bitrate segment, while AV1's ~30% higher compression efficiency preserves visual sharpness at lower bitrates.</li>
+            <li><strong>Sources:</strong> <a href="https://www.cloudflare.com/learning/video/what-is-adaptive-bitrate-streaming/" target="_blank">Cloudflare ABR Guide</a>, <a href="https://aomedia.org/specifications/av1/" target="_blank">AOMedia AV1 Specification</a>.</li>
+          </ul>
         </li>
         <li>
-          <strong>Case Study 2 — Real-Time Video Conferencing &amp; AI Bandwidth Reduction (WebRTC, Opus &amp; NVIDIA Maxine):</strong> Interactive video calls (such as Google Meet and Zoom) cannot rely on large playback buffers because delays above 150 ms disrupt conversation. WebRTC applications pair the low-latency <strong>Opus</strong> audio codec (with in-band Forward Error Correction) and layered video coding to survive packet loss. Going a step further, AI-based systems like <strong>NVIDIA Maxine</strong> extract facial keypoints at the sender side and reconstruct the speaker's face at the receiver using neural networks—cutting video bandwidth usage by up to 90% on weak connections.<br>
-          Sources: <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/WebRTC_codecs" target="_blank">MDN WebRTC Codecs Guide</a>, <a href="https://developer.nvidia.com/blog/new-maxine-microservices-enhance-real-time-audio-and-video-effects-for-video-conferences-at-scale/" target="_blank">NVIDIA Maxine Technical Blog</a>.
+          <strong>Case Study 2 — Real-Time Video Conferencing &amp; AI Bandwidth Reduction (WebRTC, Opus &amp; NVIDIA Maxine):</strong>
+          <ul>
+            <li><strong>Challenge:</strong> Interactive video meetings (Google Meet, Zoom) require ultra-low latency (&lt;150 ms) and must maintain clear speech and facial expressions even when users have limited upload bandwidth or packet loss.</li>
+            <li><strong>Compression Solution:</strong> WebRTC clients use the low-delay <strong>Opus</strong> audio codec (with in-band Forward Error Correction) alongside adaptive video streams. In AI-enhanced conferencing pipelines like <strong>NVIDIA Maxine</strong>, the sender extracts compact facial keypoints and the receiver's GPU/NPU reconstructs the speaker's face in real time—cutting video bandwidth consumption by up to 90%.</li>
+            <li><strong>Sources:</strong> <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/WebRTC_codecs" target="_blank">MDN WebRTC Codecs Guide</a>, <a href="https://developer.nvidia.com/blog/new-maxine-microservices-enhance-real-time-audio-and-video-effects-for-video-conferences-at-scale/" target="_blank">NVIDIA Maxine Technical Blog</a>.</li>
+          </ul>
         </li>
       </ol>
     </section>
 
     <section>
       <h2>Further Reading: Annotated Resources</h2>
-      <p>Here are six authoritative resources—spanning official standards, technical guides, and industry engineering blogs—that support the concepts on this page.</p>
+      <p>Below are six verified technical resources—including official codec specifications, engineering articles, and web standards—that support the applications and emerging developments on this page.</p>
       <ol>
         <li>
-          <strong>What Is Adaptive Bitrate Streaming?</strong> | Cloudflare Learning Center | Technical Guide, ongoing | <a href="https://www.cloudflare.com/learning/video/what-is-adaptive-bitrate-streaming/" target="_blank">https://www.cloudflare.com/learning/video/what-is-adaptive-bitrate-streaming/</a> | <em>Supports:</em> HLS, MPEG-DASH, multi-bitrate encoding ladders, and dynamic quality switching. | <em>Why open it:</em> Explains clearly how streaming servers and client players work together to eliminate video buffering on changing networks.
+          <strong>What Is Adaptive Bitrate Streaming?</strong> | Cloudflare Learning Center | Technical Guide, ongoing | <a href="https://www.cloudflare.com/learning/video/what-is-adaptive-bitrate-streaming/" target="_blank">https://www.cloudflare.com/learning/video/what-is-adaptive-bitrate-streaming/</a> | <em>Supports:</em> HLS, MPEG-DASH, multi-bitrate encoding ladders, and dynamic quality switching. | <em>Why open it:</em> Explains clearly how streaming servers and client players coordinate segment downloads to eliminate video buffering on changing networks.
         </li>
         <li>
-          <strong>AV1 Bitstream &amp; Decoding Process Specification</strong> | Alliance for Open Media (AOMedia) | Technical Standard, ongoing | <a href="https://aomedia.org/specifications/av1/" target="_blank">https://aomedia.org/specifications/av1/</a> | <em>Supports:</em> Royalty-free next-generation video coding for web delivery and streaming. | <em>Why open it:</em> Shows how major tech companies collaborated to build an open, license-free codec capable of outperforming HEVC.
+          <strong>AV1 Bitstream &amp; Decoding Process Specification</strong> | Alliance for Open Media (AOMedia) | Official Technical Standard, ongoing | <a href="https://aomedia.org/specifications/av1/" target="_blank">https://aomedia.org/specifications/av1/</a> | <em>Supports:</em> Royalty-free next-generation video coding for web delivery, streaming, and mobile playback. | <em>Why open it:</em> Shows how major industry stakeholders collaborated to create an open, license-free codec capable of outperforming HEVC.
         </li>
         <li>
-          <strong>Versatile Video Coding (H.266 / VVC) Press Release &amp; Technical Overview</strong> | Fraunhofer HHI | Technical Report, 2020 | <a href="https://www.digitalmedia.fraunhofer.de/en/mediainformation/PM_2020/vvc-h266.html" target="_blank">https://www.digitalmedia.fraunhofer.de/en/mediainformation/PM_2020/vvc-h266.html</a> | <em>Supports:</em> 50% bitrate savings over HEVC, 4K/8K streaming, and 360° panoramic video. | <em>Why open it:</em> Written by the institute behind H.266, it details why ultra-high-resolution and VR video require higher compression efficiency.
+          <strong>Versatile Video Coding (H.266 / VVC) Technical Overview</strong> | Fraunhofer HHI | Technical Report, 2020 | <a href="https://www.digitalmedia.fraunhofer.de/en/mediainformation/PM_2020/vvc-h266.html" target="_blank">https://www.digitalmedia.fraunhofer.de/en/mediainformation/PM_2020/vvc-h266.html</a> | <em>Supports:</em> ~50% bitrate savings over HEVC, 4K/8K streaming, and 360° panoramic video. | <em>Why open it:</em> Published by the institute behind H.266, it details why ultra-high-resolution and immersive VR video require higher compression efficiency.
         </li>
         <li>
-          <strong>WebP: A New Image Format for the Web</strong> | Google for Developers | Technical Documentation, ongoing | <a href="https://developers.google.com/speed/webp" target="_blank">https://developers.google.com/speed/webp</a> | <em>Supports:</em> Lossy and lossless web image optimization and faster mobile page load times. | <em>Why open it:</em> Provides concrete file-size benchmarks comparing WebP against traditional PNG and JPEG images on real websites.
+          <strong>WebP: A New Image Format for the Web</strong> | Google for Developers | Official Technical Documentation, ongoing | <a href="https://developers.google.com/speed/webp" target="_blank">https://developers.google.com/speed/webp</a> | <em>Supports:</em> Lossy and lossless web image optimization and faster mobile page load times. | <em>Why open it:</em> Provides concrete file-size benchmarks comparing WebP against traditional PNG and JPEG images on real websites.
         </li>
         <li>
-          <strong>Codecs Used by WebRTC</strong> | Mozilla Developer Network (MDN) | Web Standard Guide, ongoing | <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/WebRTC_codecs" target="_blank">https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/WebRTC_codecs</a> | <em>Supports:</em> Real-time browser communication, Opus audio, and video codec negotiation in WebRTC. | <em>Why open it:</em> Demonstrates how modern browsers establish low-latency audio and video calls without requiring third-party plugins.
+          <strong>Codecs Used by WebRTC</strong> | Mozilla Developer Network (MDN) | Official Web Standard Guide, ongoing | <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/WebRTC_codecs" target="_blank">https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/WebRTC_codecs</a> | <em>Supports:</em> Real-time browser communication, Opus audio, and video codec negotiation in WebRTC. | <em>Why open it:</em> Demonstrates how modern browsers establish low-latency audio and video calls without requiring third-party plugins.
         </li>
         <li>
           <strong>New Maxine Microservices Enhance Real-Time Audio and Video Effects for Video Conferences</strong> | NVIDIA Technical Blog | Engineering Article, 2023 | <a href="https://developer.nvidia.com/blog/new-maxine-microservices-enhance-real-time-audio-and-video-effects-for-video-conferences-at-scale/" target="_blank">https://developer.nvidia.com/blog/new-maxine-microservices-enhance-real-time-audio-and-video-effects-for-video-conferences-at-scale/</a> | <em>Supports:</em> AI-driven neural compression, facial keypoint reconstruction, and bandwidth savings in video calls. | <em>Why open it:</em> Illustrates how deep learning shifts compression from pixel-level math to semantic feature reconstruction.
@@ -174,21 +181,21 @@
       <h2>How This Connects to Other Sections</h2>
       <ul>
         <li>
-          <a href="section-3.html">Section 3: Video Compression Technologies</a> — The adaptive streaming ladders and next-generation codecs discussed here (such as AV1 and H.266/VVC) build directly on the inter-frame motion estimation, transform coding, and entropy coding principles introduced in Section 3.
+          <a href="section-3.html">Section 3: Video Compression Technologies</a> — The adaptive streaming bitrate ladders and newer codecs discussed here (such as AV1 and H.266/VVC) build directly on the inter-frame motion estimation, transform coding, and entropy coding principles introduced in Video Compression.
         </li>
         <li>
-          <a href="section-5.html">Section 5: Comparison of Compression Technologies</a> — While Section 5 compares core image, audio, and video compression formats across bitrate, quality, and complexity, this section shows how those trade-offs determine which codec is chosen for real-world streaming, mobile web delivery, and live video calls.
+          <a href="section-5.html">Section 5: Comparison of Compression Technologies</a> — While Compression Comparisons evaluates core image, audio, and video formats across bitrate, quality, and computational complexity, this section demonstrates how those trade-offs determine codec selection for web delivery, mobile streaming, and real-time communication.
         </li>
       </ul>
 
       <h2>Learning Reflection</h2>
       <p>
-        Working on this final section helped me connect theoretical compression algorithms to the apps I use every day. Before researching Adaptive Bitrate Streaming, I assumed video players simply buffered a single video file faster or slower depending on Wi-Fi speed; learning how HLS and MPEG-DASH split videos into multi-bitrate segments showed me how platforms switch resolutions mid-playback without interruption. Comparing AV1 and VVC (H.266) also highlighted that real-world adoption depends not only on compression ratios, but also on royalty licensing and mobile hardware decoding support. Most interestingly, exploring AI-based compression like NVIDIA Maxine showed how future codecs are moving beyond traditional pixel math toward neural reconstruction.
+        Working on this final section helped me connect theoretical compression algorithms to the streaming and communication apps I use every day. Before researching Adaptive Bitrate Streaming, I assumed video players simply buffered a single video file faster or slower depending on Wi-Fi speed; learning how HLS and MPEG-DASH split videos into multi-bitrate segments showed me how platforms switch resolutions mid-playback without interruption. Comparing AV1 and VVC (H.266) also highlighted that real-world adoption depends not only on compression ratios, but also on royalty licensing and mobile hardware decoding support. By checking Fraunhofer HHI's H.266/VVC report directly, I verified that VVC achieves roughly a 50% data-rate reduction over HEVC at the same perceptual quality, making 4K/8K and 360° video far more practical to transmit.
       </p>
 
       <h2>AI and Source Use</h2>
       <p>
-        I used Gemini to help structure my outline, refine my English phrasing, and generate the inline SVG diagram for Adaptive Bitrate Streaming. All technical specifications, compression efficiency figures, case studies, and external links were verified directly against the cited Cloudflare, AOMedia, Fraunhofer HHI, Google Developers, MDN, and NVIDIA documentation.
+        I used an AI assistant to help structure the webpage outline, refine English phrasing, and generate the inline SVG layout for Figure 1. Every technical specification, compression efficiency figure, case study, and external link was verified directly against the cited Cloudflare, AOMedia, Fraunhofer HHI, Google Developers, MDN, MPEG, and NVIDIA documentation.
       </p>
     </section>
   </main>
