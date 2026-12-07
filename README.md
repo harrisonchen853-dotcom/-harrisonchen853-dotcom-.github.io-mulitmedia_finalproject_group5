@@ -19,6 +19,5 @@
 ## [4. Audio Compression Technologies](https://harrisonchen853-dotcom.github.io/-harrisonchen853-dotcom-.github.io-mulitmedia_finalproject_group5/section-4.html)
 ## 5. Compression of Compression Technologies
 ## [6.Applications and Emerging Developments](https://harrisonchen853-dotcom.github.io/-harrisonchen853-dotcom-.github.io-mulitmedia_finalproject_group5/section-6.html)
-## 5. Compression of Compression Technologies
 ## Resource library
 ## Team contributions
