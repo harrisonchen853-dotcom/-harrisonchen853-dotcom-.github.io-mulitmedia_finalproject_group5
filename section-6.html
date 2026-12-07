@@ -19,27 +19,39 @@
 
   <main>
     <section>
-      <h2>Topic &amp; Author</h2>
+      <h2 id="topic-author">Topic &amp; Author</h2>
       <p>Section: Applications and Emerging Developments | Name: 劉祥熙 | Student ID: 1140353</p>
 
-      <h2>Core Concepts: Real-World Coverage</h2>
-      <p>
+      <h2 id="contents">Page Contents (Quick Jump)</h2>
+      <ul>
+        <li><a href="#core-concepts">Core Concepts: Real-World Coverage (Web, Streaming, Mobile, Real-Time, ABR, Newer Codecs)</a></li>
+        <li><a href="#abr-diagram">Adaptive Bitrate Streaming (ABR) Diagram</a></li>
+        <li><a href="#emerging-codecs">Sourced Current Developments &amp; Newer Codecs</a></li>
+        <li><a href="#case-studies">Two Real-World Case Studies</a></li>
+        <li><a href="#further-reading">Further Reading: Annotated Resources</a></li>
+        <li><a href="#connections">How This Connects to Other Sections</a></li>
+        <li><a href="#reflection">Learning Reflection</a></li>
+        <li><a href="#ai-use">AI and Source Use</a></li>
+      </ul>
+
+      <h2 id="core-concepts">Core Concepts: Real-World Coverage</h2>
+      <p id="web-delivery">
         <strong>1. Web Delivery:</strong> Modern websites and e-commerce platforms rely on efficient image and video compression to reduce page load times and bandwidth overhead. Next-generation web image formats such as <strong>WebP</strong> and <strong>AVIF</strong> have increasingly replaced legacy JPEG and PNG assets, reducing file sizes by roughly 30%–50% at equivalent visual quality while supporting transparency and progressive rendering across Content Delivery Networks (CDNs).
       </p>
-      <p>
+      <p id="streaming-abr">
         <strong>2. Streaming &amp; Adaptive Bitrate Streaming (ABR) Explanation:</strong> On-demand and live video streaming services (such as YouTube and Netflix) cannot transmit a single fixed-bitrate video file to every viewer because real-world internet speeds fluctuate constantly. Instead, they use <strong>Adaptive Bitrate Streaming (ABR)</strong> protocols—primarily <strong>HLS (HTTP Live Streaming)</strong> and <strong>MPEG-DASH</strong>. During encoding, the server transcodes the source video into multiple resolution and bitrate tiers (called a <em>bitrate ladder</em>, e.g., 360p, 720p, 1080p, and 4K) and divides each tier into short 2–10 second segments. The client player continuously measures download throughput and buffer occupancy, dynamically switching between higher- or lower-bitrate segments to prevent buffering stalls.
       </p>
-      <p>
+      <p id="mobile-usage">
         <strong>3. Mobile Usage:</strong> Smartphones operate over variable 4G/5G cellular connections with strict data caps and battery constraints. Mobile multimedia delivery therefore prioritizes high compression efficiency paired with low decoding complexity—relying on dedicated hardware decoders (SoC media engines) for formats like H.264, HEVC, and AV1 so devices can stream high-definition video smoothly without overheating or draining battery life.
       </p>
-      <p>
+      <p id="realtime-communication">
         <strong>4. Real-Time Communication:</strong> Interactive video conferencing and voice calls (such as Zoom, Google Meet, and Discord) cannot rely on large playback buffers because end-to-end delays above 150 ms disrupt conversation. Built on <strong>WebRTC</strong>, real-time communication pairs the low-latency <strong>Opus</strong> audio codec (with in-band Forward Error Correction) and Scalable Video Coding (SVC) to maintain smooth audio-video synchronization even under sudden packet loss.
       </p>
-      <p>
+      <p id="newer-codecs">
         <strong>5. Newer Codecs &amp; Sourced Current Developments:</strong> To handle 4K/8K ultra-HD video, 360° VR, and constrained mobile networks, newer codecs push compression far beyond legacy standards. Royalty-free <strong>AV1</strong> (Alliance for Open Media, 2018–present) cuts streaming bitrates by ~30% compared to VP9/HEVC, while <strong>VVC / H.266</strong> (Fraunhofer HHI / ITU-T, 2020) reduces bitrates by ~50% over HEVC for 4K/8K and panoramic video. Meanwhile, <strong>AI-driven neural compression</strong> (such as NVIDIA Maxine semantic face reconstruction) and <strong>MPEG Point Cloud Compression (PCC)</strong> represent current frontiers in ultra-low-bandwidth video calls and 3D spatial media.
       </p>
 
-      <h2>Adaptive Bitrate Streaming (ABR) Diagram</h2>
+      <h2 id="abr-diagram">Adaptive Bitrate Streaming (ABR) Diagram</h2>
       <figure>
         <svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram illustrating Adaptive Bitrate Streaming (ABR) workflow from multi-bitrate encoding to dynamic client playback" style="max-width: 860px; width: 100%; height: auto; display: block; margin: 0 auto; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
           <defs>
@@ -87,7 +99,7 @@
         </figcaption>
       </figure>
 
-      <h2>Sourced Current Developments &amp; Newer Codecs</h2>
+      <h2 id="emerging-codecs">Sourced Current Developments &amp; Newer Codecs</h2>
       <table>
         <thead>
           <tr>
@@ -131,7 +143,7 @@
         </tbody>
       </table>
 
-      <h2>Two Real-World Case Studies</h2>
+      <h2 id="case-studies">Two Real-World Case Studies</h2>
       <ol>
         <li>
           <strong>Case Study 1 — Adaptive Streaming &amp; Mobile Data Efficiency (Netflix &amp; YouTube with ABR + AV1):</strong>
@@ -153,7 +165,7 @@
     </section>
 
     <section>
-      <h2>Further Reading: Annotated Resources</h2>
+      <h2 id="further-reading">Further Reading: Annotated Resources</h2>
       <p>Below are six verified technical resources—including official codec specifications, engineering articles, and web standards—that support the applications and emerging developments on this page.</p>
       <ol>
         <li>
@@ -178,7 +190,7 @@
     </section>
 
     <section>
-      <h2>How This Connects to Other Sections</h2>
+      <h2 id="connections">How This Connects to Other Sections</h2>
       <ul>
         <li>
           <a href="section-3.html">Section 3: Video Compression Technologies</a> — The adaptive streaming bitrate ladders and newer codecs discussed here (such as AV1 and H.266/VVC) build directly on the inter-frame motion estimation, transform coding, and entropy coding principles introduced in Video Compression.
@@ -188,17 +200,21 @@
         </li>
       </ul>
 
-      <h2>Learning Reflection</h2>
+      <h2 id="reflection">Learning Reflection</h2>
       <p>
         Working on this final section helped me connect theoretical compression algorithms to the streaming and communication apps I use every day. Before researching Adaptive Bitrate Streaming, I assumed video players simply buffered a single video file faster or slower depending on Wi-Fi speed; learning how HLS and MPEG-DASH split videos into multi-bitrate segments showed me how platforms switch resolutions mid-playback without interruption. Comparing AV1 and VVC (H.266) also highlighted that real-world adoption depends not only on compression ratios, but also on royalty licensing and mobile hardware decoding support. By checking Fraunhofer HHI's H.266/VVC report directly, I verified that VVC achieves roughly a 50% data-rate reduction over HEVC at the same perceptual quality, making 4K/8K and 360° video far more practical to transmit.
       </p>
 
-      <h2>AI and Source Use</h2>
+      <h2 id="ai-use">AI and Source Use</h2>
       <p>
         I used an AI assistant to help structure the webpage outline, refine English phrasing, and generate the inline SVG layout for Figure 1. Every technical specification, compression efficiency figure, case study, and external link was verified directly against the cited Cloudflare, AOMedia, Fraunhofer HHI, Google Developers, MDN, MPEG, and NVIDIA documentation.
       </p>
     </section>
   </main>
+
+  <footer>Multimedia Learning Hub Final Project · Section 6: Applications and Emerging Developments</footer>
+</body>
+</html>
 
   <footer>Multimedia Learning Hub Final Project · Section 6: Applications and Emerging Developments</footer>
 </body>
