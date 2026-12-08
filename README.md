@@ -19,7 +19,7 @@
 ## [4. Audio Compression Technologies](https://harrisonchen853-dotcom.github.io/-harrisonchen853-dotcom-.github.io-mulitmedia_finalproject_group5/section-4.html)
 ## 5. Compression of Compression Technologies
 
-**Theme 1:** Multimedia Compression | **Author:** [Your Name] | **Student ID:** [Your Student ID]
+**Theme 1:** Multimedia Compression | **Author:** [陳柏皓] | **Student ID:** [1140350]
 
 ---
 
