@@ -18,7 +18,7 @@
 ## [3. Video Compression Technologies](https://harrisonchen853-dotcom.github.io/-harrisonchen853-dotcom-.github.io-mulitmedia_finalproject_group5/section-3.html)
 ## [4. Audio Compression Technologies](https://harrisonchen853-dotcom.github.io/-harrisonchen853-dotcom-.github.io-mulitmedia_finalproject_group5/section-4.html)
 ## 5. Compression of Compression Technologies
-```
+
 **Theme 1:** Multimedia Compression | **Author:** [Your Name] | **Student ID:** [Your Student ID]
 
 ---
@@ -157,7 +157,7 @@ A widespread misconception is that **"next-generation formats with higher compre
 
 During the creation of this webpage, **Gemini** was used to assist in structuring the page outline, organizing the cross-media comparison tables, generating the decision tree diagram (*Figure 1*), and refining the English technical prose. All technical specifications, bit-rate savings percentages, algorithmic latency figures, and real-world case studies were manually verified against the five authoritative academic papers, IETF standards, and official standards documentation listed above to ensure accuracy and academic integrity.
 
-```</picture></picture>
+</picture></picture>
 ## [6.Applications and Emerging Developments](https://harrisonchen853-dotcom.github.io/-harrisonchen853-dotcom-.github.io-mulitmedia_finalproject_group5/section-6.html)
 ## Resource library
 ## Team contributions
