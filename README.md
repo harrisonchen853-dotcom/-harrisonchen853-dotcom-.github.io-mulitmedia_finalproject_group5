@@ -23,9 +23,9 @@
 
 ---
 
-## 1. Overview and Core Concepts
+### 1. Overview and Core Concepts
 
-### 1.1 The Compression Trade-offs
+#### 1.1 The Compression Trade-offs
 
 In multimedia communications, no single compression format excels under every condition. Practical codec selection always revolves around a three-way trade-off among **file size (bit-rate), perceptual quality, and computational complexity**.
 
@@ -33,13 +33,13 @@ In terms of **file size and quality**, next-generation codecs achieve substantia
 
 However, higher compression efficiency typically comes at the cost of increased **computational complexity and latency**. Empirical benchmarks show that the VVC reference encoder (VTM) requires more than **9 times (959%)** the encoding time of HEVC (HM), with decoding time increasing by **82%**. Similarly, AV1's encoding time exceeds **3 times (317%)** that of HEVC, and its two-pass encoding mode introduces additional latency unsuitable for live streaming. By contrast, in interactive audio, Opus combines a linear prediction layer (SILK) and a Modified Discrete Cosine Transform layer (CELT) to keep algorithmic latency between **5 ms and 65.2 ms**, while allowing developers to tune CPU load versus audio quality dynamically using a complexity scale from 0 to 10.
 
-### 1.2 Cross-Platform Interoperability and Ecosystem Adoption
+#### 1.2 Cross-Platform Interoperability and Ecosystem Adoption
 
 Superior technical efficiency does not guarantee immediate replacement of legacy standards; **browser support, hardware decoding availability, and ecosystem standardization** ultimately determine real-world adoption. Although WebP and AVIF outperform traditional formats across all five major browsers (Chrome, Edge, Safari, Opera, and Firefox), large-scale web crawling shows that JPEG and PNG still dominate the web, with WebP adoption hovering around only **4%**. In audio, the IETF-standardized Opus codec decouples encoder and decoder sampling rates, ensuring seamless interoperability across diverse bandwidths and channel configurations.
 
 ---
 
-## 2. Student-Created Technical Diagram: Compression Selection Decision Tree
+### 2. Student-Created Technical Diagram: Compression Selection Decision Tree
 
 ![Decision tree flowchart for selecting optimal image, video, and audio compression formats based on latency, quality, compatibility, and computational constraints.]([images/multimedia_compression_decision_tree.png](https://github.com/harrisonchen853-dotcom/-harrisonchen853-dotcom-.github.io-mulitmedia_finalproject_group5/blob/main/section-5_multimedia_compression_decision_tree.png))
 
@@ -55,9 +55,9 @@ Superior technical efficiency does not guarantee immediate replacement of legacy
 
 ---
 
-## 3. Structured Synthesis and Comparison Tables
+### 3. Structured Synthesis and Comparison Tables
 
-### Table 1: Cross-Media Compression Format Comparison
+#### Table 1: Cross-Media Compression Format Comparison
 
 | Media Type | Format / Codec | Key Architecture &amp; Features | Compression Efficiency (Empirical) | Complexity, Latency &amp; Compatibility |
 | :--- | :--- | :--- | :--- | :--- |
@@ -80,19 +80,19 @@ Superior technical efficiency does not guarantee immediate replacement of legacy
 
 ---
 
-## 4. Real-World Applications
+### 4. Real-World Applications
 
-### Case 1: Netflix's VMAF Perceptual Quality Assessment and Dynamic Optimizer
+#### Case 1: Netflix's VMAF Perceptual Quality Assessment and Dynamic Optimizer
 
 Netflix engineering teams observed that traditional metrics such as PSNR and SSIM fail to correlate reliably with human visual perception of compression artifacts and scaling blur. To address this, Netflix developed and open-sourced **VMAF (Video Multi-method Assessment Fusion)**, a machine-learning-based perceptual quality metric (scored 0–100, where ~85 indicates good visual quality). In production, VMAF is used to benchmark codecs (H.264, HEVC, AV1) along their Pareto fronts and power Netflix's **Dynamic Optimizer**, which tailors per-shot resolution and bitrate ladders for specific viewing conditions (e.g., 1080p TV at 3H distance, mobile devices at &gt;3H, and 4K TVs at 1.5H).
 
-### Case 2: Cross-Browser Web Image Optimization Strategy
+#### Case 2: Cross-Browser Web Image Optimization Strategy
 
 According to empirical research by Benedikt Dornauer and Michael Felderer (2023), images constitute **41%** of web page transfer volume, directly impacting user experience and bandwidth costs. Testing across Chrome, Edge, Safari, Opera, and Firefox confirmed that WebP and AVIF speed up page load times by **21%** and **15%**, respectively, compared to JPEG. Consequently, modern front-end engineers implement responsive delivery using the HTML5 `<picture>` element—serving AVIF or WebP to modern browsers while falling back to JPEG for legacy compatibility.
 
 ---
 
-## 5. Conceptual Connections to Other Sections
+### 5. Conceptual Connections to Other Sections
 
 While this section evaluates the macro-level loading speed and file-size trade-offs of web image formats like JPEG and AVIF, the underlying Discrete Cosine Transform (DCT), quantization tables, and lossless prediction mechanisms are covered in detail in [Section 2: Image Compression Technologies](section-2.html).
 
@@ -102,24 +102,24 @@ Finally, to explore the psychoacoustic principles and perceptual coding foundati
 
 ---
 
-## 6. Learning Reflection
+### 6. Learning Reflection
 
-### 6.1 Key Takeaways
+#### 6.1 Key Takeaways
 
 Comparing compression standards across image, video, and audio domains revealed that multimedia engineering is fundamentally an exercise in balancing trade-offs. Previously, I assumed codec evolution was solely about minimizing file size. Examining empirical benchmarks and IETF/ITU specifications demonstrated that production decisions must equally weigh encoding/decoding compute costs, real-time latency, viewing distance, and cross-platform compatibility.
 
-### 6.2 Technical Limitations and Common Misconceptions
+#### 6.2 Technical Limitations and Common Misconceptions
 
 A widespread misconception is that **"next-generation formats with higher compression ratios (such as VVC or AVIF) should immediately replace older standards in all scenarios."** In reality, although VVC saves 36%–37% bit-rate over HEVC, its reference encoder requires nearly 10x the encoding time and 1.82x the decoding time, making it impractical for compute-constrained live streaming or legacy mobile hardware. Similarly, quality metrics have limitations: while VMAF outperforms PSNR, it still lacks full chroma feature support for HDR/wide-color-gamut evaluation and cannot capture temporal rebuffering effects across long video sessions.
 
-### 6.3 Verified Claim and Source
+#### 6.3 Verified Claim and Source
 
 - **Verified Claim:** In random access streaming and broadcast applications, both AV1 and VVC (H.266) outperform HEVC (H.265) in compression efficiency—with VVC achieving **36%–37%** bit-rate savings and AV1 achieving **10%–15%** savings—at the cost of VVC requiring roughly **300%** of AV1's encoding runtime and **270%** of AV1's decoding runtime.
 - **Verification Source:** Tung Nguyen &amp; Detlev Marpe (Fraunhofer HHI), *Compression efficiency analysis of AV1, VVC, and HEVC for random access applications*, APSIPA Transactions on Signal and Information Processing (2021).
 
 ---
 
-## 7. Annotated External Resources
+### 7. Annotated External Resources
 
 1. **Compression efficiency analysis of AV1, VVC, and HEVC for random access applications** (Academic Paper)
    - **Authors / Organization:** Tung Nguyen, Detlev Marpe (Fraunhofer HHI / APSIPA, 2021)
@@ -153,7 +153,7 @@ A widespread misconception is that **"next-generation formats with higher compre
 
 ---
 
-## 8. AI and Source Use Statement
+### 8. AI and Source Use Statement
 
 During the creation of this webpage, **Gemini** was used to assist in structuring the page outline, organizing the cross-media comparison tables, generating the decision tree diagram (*Figure 1*), and refining the English technical prose. All technical specifications, bit-rate savings percentages, algorithmic latency figures, and real-world case studies were manually verified against the five authoritative academic papers, IETF standards, and official standards documentation listed above to ensure accuracy and academic integrity.
 
