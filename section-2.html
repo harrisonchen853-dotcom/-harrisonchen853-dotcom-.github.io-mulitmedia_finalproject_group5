@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Section 2 | Image Compression Technologies | Multimedia Learning Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --lossy: #d97706;
+      --lossy-bg: #fffbeb;
+      --lossless: #059669;
+      --lossless-bg: #ecfdf5;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 3rem 1.5rem 2.25rem;
+      text-align: center;
+    }
+
+    header p {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    header nav {
+      display: inline-flex;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.35rem;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    header nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    header nav a:hover {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 980px;
+      margin: -1.5rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+
+    /* Author Bar */
+    .author-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .author-bar strong {
+      color: var(--text);
+    }
+
+    /* Cards / Sections */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2.2rem 2.4rem;
+      margin-bottom: 1.75rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 1.25rem;
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #334155;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Two-column Comparison Cards */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .mode-card {
+      border-radius: 12px;
+      padding: 1.35rem 1.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .mode-card.lossy {
+      background: var(--lossy-bg);
+      border-color: #fde68a;
+    }
+
+    .mode-card.lossless {
+      background: var(--lossless-bg);
+      border-color: #a7f3d0;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .pill.lossy { background: #fef3c7; color: #92400e; }
+    .pill.lossless { background: #d1fae5; color: #065f46; }
+    .pill.dual { background: #e0e7ff; color: #3730a3; }
+
+    /* Diagram */
+    .diagram-wrapper {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1rem 1.1rem;
+      margin-top: 1rem;
+      overflow-x: auto;
+    }
+
+    .diagram-wrapper figcaption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Modern Table */
+    .table-container {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 1rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    thead {
+      background: #f8fafc;
+    }
+
+    th {
+      text-align: left;
+      padding: 0.9rem 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: #334155;
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .source-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* App Cards */
+    .app-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .app-card .ref-line {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Connected Pages */
+    .connect-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .connect-list li {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 0.95rem 1.2rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.95rem;
+    }
+
+    /* Resource Cards */
+    .resource-grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .resource-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.35rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .resource-item:hover {
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+    }
+
+    .res-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .res-title {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 1rem;
+    }
+
+    .res-tag {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .res-meta {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .res-desc {
+      font-size: 0.92rem;
+      color: #334155;
+      margin-bottom: 0;
+    }
+
+    /* Reflection */
+    .ai-note {
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+
+    @media (max-width: 640px) {
+      section {
+        padding: 1.5rem 1.25rem;
+      }
+      header {
+        padding: 2.25rem 1rem 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
+    <h1>Section 2 | Image Compression Technologies</h1>
+    <nav>
+      <a href="./">Home</a>
+      <a href="resources.html">Resources</a>
+      <a href="contributions.html">Contributions</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Author Info -->
+    <div class="author-bar">
+      <div><strong>Section:</strong> Image Compression Technologies</div>
+      <div><strong>Author:</strong> [Your Name] &nbsp;&bull;&nbsp; <strong>ID:</strong> [Your Student ID]</div>
+    </div>
+
+    <!-- 1. Core Concepts -->
+    <section>
+      <h2>Lossy vs. Lossless Image Compression</h2>
+      <p>
+        Raw digital images are huge because every pixel stores its own color numbers. To save storage space and load web pages faster, image formats shrink this data by removing repeated patterns or fine details that human eyes barely notice. Depending on whether we can get back the exact original pixels, image compression falls into two main groups:
+      </p>
+
+      <div class="split-grid">
+        <div class="mode-card lossy">
+          <span class="pill lossy">Lossy Compression</span>
+          <h3>Smaller Size, Some Detail Removed</h3>
+          <p>
+            Lossy formats permanently throw away fine visual details to make files much smaller. <strong>JPEG</strong> is the most famous example. As described by Wallace (1991), JPEG splits a photo into 8&times;8 blocks and uses the <strong>Discrete Cosine Transform (DCT)</strong> to separate smooth areas from sharp details. Then, <strong>quantization</strong> rounds off high-frequency numbers. That rounding step saves the most space, but pushing it too far causes blocky artifacts.
+          </p>
+        </div>
+
+        <div class="mode-card lossless">
+          <span class="pill lossless">Lossless Compression</span>
+          <h3>Exact Quality, Zero Pixel Loss</h3>
+          <p>
+            Lossless formats keep 100% of the original pixel data. <strong>PNG</strong> is the standard lossless format on the web. Instead of throwing away frequencies, PNG uses <strong>predictive filtering</strong>—guessing each pixel from its neighbors and saving only the small difference—before packing the data with DEFLATE entropy coding (W3C, 2025).
+          </p>
+        </div>
+      </div>
+
+      <p>
+        Modern formats like <strong>WebP</strong> and <strong>AVIF</strong> do not force you to pick just one side; they support <em>both</em> lossy and lossless modes. WebP borrows VP8 video coding for lossy photos and uses LZ77 with a color cache for lossless graphics (IETF RFC 9649, 2024). AVIF goes a step further by using AV1 video coding inside a HEIF container, giving smaller files and supporting HDR color (AOMedia, 2025).
+      </p>
+    </section>
+
+    <!-- 2. Concept Diagram -->
+    <section>
+      <h2>How Baseline JPEG Compresses a Photo</h2>
+      <p>
+        The flowchart below shows the main steps inside a standard JPEG encoder. Only the <strong>Quantization</strong> step actually drops data; the other steps either rearrange the pixels or pack the numbers losslessly.
+      </p>
+
+      <figure class="diagram-wrapper">
+        <svg viewBox="0 0 860 190" width="100%" height="auto" role="img" aria-label="Baseline JPEG encoding pipeline">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+            </marker>
+          </defs>
+
+          <!-- Step 1 -->
+          <rect x="10" y="34" width="122" height="82" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+          <text x="71" y="65" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. Color Shift</text>
+          <text x="71" y="84" text-anchor="middle" font-size="11" fill="#64748b">RGB to YCbCr</text>
+          <text x="71" y="99" text-anchor="middle" font-size="10.5" fill="#64748b">(Chroma subsample)</text>
+          <line x1="132" y1="75" x2="156" y2="75" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)" />
+
+          <!-- Step 2 -->
+          <rect x="160" y="34" width="122" height="82" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+          <text x="221" y="65" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2. 8&times;8 Blocks</text>
+          <text x="221" y="84" text-anchor="middle" font-size="11" fill="#64748b">Split image into</text>
+          <text x="221" y="99" text-anchor="middle" font-size="11" fill="#64748b">64-pixel tiles</text>
+          <line x1="282" y1="75" x2="306" y2="75" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)" />
+
+          <!-- Step 3 -->
+          <rect x="310" y="34" width="122" height="82" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+          <text x="371" y="65" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">3. Forward DCT</text>
+          <text x="371" y="84" text-anchor="middle" font-size="11" fill="#64748b">Pixels to</text>
+          <text x="371" y="99" text-anchor="middle" font-size="11" fill="#64748b">frequencies</text>
+          <line x1="432" y1="75" x2="456" y2="75" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)" />
+
+          <!-- Step 4 (Lossy) -->
+          <rect x="460" y="24" width="142" height="102" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+          <text x="531" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">4. Quantization</text>
+          <text x="531" y="75" text-anchor="middle" font-size="11" fill="#92400e">Drop high-frequency</text>
+          <text x="531" y="90" text-anchor="middle" font-size="11" fill="#92400e">details (Lossy)</text>
+          <text x="531" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">MAIN SIZE REDUCTION</text>
+          <line x1="602" y1="75" x2="626" y2="75" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)" />
+
+          <!-- Step 5 (Lossless) -->
+          <rect x="630" y="34" width="124" height="82" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" />
+          <text x="692" y="65" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">5. Entropy Code</text>
+          <text x="692" y="84" text-anchor="middle" font-size="11" fill="#065f46">Zigzag scan +</text>
+          <text x="692" y="99" text-anchor="middle" font-size="11" fill="#065f46">Huffman (Lossless)</text>
+          <line x1="754" y1="75" x2="778" y2="75" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)" />
+
+          <!-- Output -->
+          <rect x="782" y="45" width="68" height="60" rx="10" fill="#0f172a" />
+          <text x="816" y="73" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">.JPG</text>
+          <text x="816" y="90" text-anchor="middle" font-size="10" fill="#94a3b8">Output</text>
+
+          <!-- Legend -->
+          <rect x="235" y="152" width="13" height="13" rx="3" fill="#fffbeb" stroke="#d97706" />
+          <text x="255" y="163" font-size="11.5" fill="#475569">Lossy step (data removed)</text>
+          <rect x="445" y="152" width="13" height="13" rx="3" fill="#ecfdf5" stroke="#059669" />
+          <text x="465" y="163" font-size="11.5" fill="#475569">Lossless step (exact packing)</text>
+        </svg>
+        <figcaption>
+          <strong>Figure 1:</strong> Baseline JPEG encoding steps. Diagram drawn by [Your Name], based on the encoder architecture in Wallace (1991).
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 3. Format Comparison -->
+    <section>
+      <h2>Comparing Main Image Formats</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Format</th>
+              <th>Type</th>
+              <th>Core Coding Method</th>
+              <th>Transparency</th>
+              <th>Best Used For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>JPEG</strong></td>
+              <td><span class="pill lossy">Lossy</span></td>
+              <td>8&times;8 DCT + quantization + Huffman coding</td>
+              <td>No</td>
+              <td>Photographs and images that need to open on every device.</td>
+            </tr>
+            <tr>
+              <td><strong>PNG</strong></td>
+              <td><span class="pill lossless">Lossless</span></td>
+              <td>Predictive row filtering + DEFLATE</td>
+              <td>Yes (Alpha)</td>
+              <td>Logos, UI icons, screenshots, and text with sharp edges.</td>
+            </tr>
+            <tr>
+              <td><strong>WebP</strong></td>
+              <td><span class="pill dual">Lossy &amp; Lossless</span></td>
+              <td>VP8 intra-frame (lossy) / LZ77 &amp; color cache (lossless)</td>
+              <td>Yes (Alpha)</td>
+              <td>General web images replacing both JPEG and PNG at smaller sizes.</td>
+            </tr>
+            <tr>
+              <td><strong>AVIF</strong></td>
+              <td><span class="pill dual">Lossy &amp; Lossless</span></td>
+              <td>AV1 intra-frame coding in a HEIF container</td>
+              <td>Yes (Alpha)</td>
+              <td>High-efficiency web photos, HDR images, and slow mobile networks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">Sources: Wallace (1991), W3C PNG Third Edition (2025), IETF RFC 9649 (2024), AOMedia AVIF v1.2.0 (2025), and MDN Web Docs.</p>
+    </section>
+
+    <!-- 4. Real-World Applications -->
+    <section>
+      <h2>Real-World Applications</h2>
+      <div class="split-grid">
+        <div class="app-card">
+          <div>
+            <h3>Web &amp; E-Commerce Photo Delivery (WebP / AVIF)</h3>
+            <p>
+              Shopping sites and news pages load dozens of product photos at once. Moving from JPEG to <strong>WebP</strong> or <strong>AVIF</strong> cuts image file sizes noticeably while keeping the photos looking clean, which saves mobile data and speeds up page loading.
+            </p>
+          </div>
+          <div class="ref-line">
+            Sources: <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types" target="_blank" rel="noopener">MDN Image Format Guide</a>, <a href="https://www.rfc-editor.org/info/rfc9649/" target="_blank" rel="noopener">IETF RFC 9649</a>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <div>
+            <h3>App Icons, Logos &amp; Technical Charts (PNG)</h3>
+            <p>
+              Screenshots, brand logos, and diagrams have flat colors and sharp lines. Lossy JPEG leaves fuzzy noise around letters, so developers use lossless <strong>PNG</strong>. PNG keeps text crisp and supports transparent backgrounds for any page theme.
+            </p>
+          </div>
+          <div class="ref-line">
+            Source: <a href="https://www.w3.org/TR/png-3/" target="_blank" rel="noopener">W3C PNG Specification (Third Edition)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Connected Pages -->
+    <section>
+      <h2>Connections to Other Pages</h2>
+      <ul class="connect-list">
+        <li>
+          <a href="compression_fundamental.html">Section 1: Compression Fundamentals</a> — Explains redundancy, lossy vs. lossless rules, and entropy coding (like Huffman coding) that JPEG and PNG are built on.
+        </li>
+        <li>
+          <a href="section-5.html">Section 5: Comparison of Compression Technologies</a> — Puts these image formats side by side with other media types to show trade-offs in file size, speed, and compatibility.
+        </li>
+      </ul>
+    </section>
+
+    <!-- 6. Curated Resources -->
+    <section>
+      <h2>Curated Resources &amp; Further Reading</h2>
+      <p>Six verified papers, official standards, and tools used to check the technical facts on this page:</p>
+
+      <div class="resource-grid">
+        <div class="resource-item">
+          <div class="res-header">
+            <span class="res-title">1. The JPEG Still Picture Compression Standard</span>
+            <span class="res-tag">Journal Paper &bull; 1991</span>
+          </div>
+          <div class="res-meta">Gregory K. Wallace (<em>Communications of the ACM</em>) &mdash; <a href="https://doi.org/10.1145/103085.103089" target="_blank" rel="noopener">DOI Link</a> / <a href="https://www.ijg.org/files/Wallace.JPEG.pdf" target="_blank" rel="noopener">IJG PDF</a></div>
+          <p class="res-desc"><strong>Supports:</strong> 8&times;8 DCT, quantization, Huffman coding, and baseline JPEG workflow. <strong>Why open it:</strong> Written by the JPEG committee chair, it is the main paper for understanding how lossy photo compression works.</p>
+        </div>
+
+        <div class="resource-item">
+          <div class="res-header">
+            <span class="res-title">2. Portable Network Graphics (PNG) Specification (Third Edition)</span>
+            <span class="res-tag">Official Standard &bull; 2025</span>
+          </div>
+          <div class="res-meta">World Wide Web Consortium (W3C) &mdash; <a href="https://www.w3.org/TR/png-3/" target="_blank" rel="noopener">https://www.w3.org/TR/png-3/</a></div>
+          <p class="res-desc"><strong>Supports:</strong> Lossless predictive filtering, DEFLATE compression, and alpha transparency. <strong>Why open it:</strong> The latest official W3C spec showing how PNG keeps pixel accuracy without lossy steps.</p>
+        </div>
+
+        <div class="resource-item">
+          <div class="res-header">
+            <span class="res-title">3. RFC 9649: WebP Image Format</span>
+            <span class="res-tag">Official Standard &bull; 2024</span>
+          </div>
+          <div class="res-meta">Internet Engineering Task Force (IETF) &mdash; <a href="https://www.rfc-editor.org/info/rfc9649/" target="_blank" rel="noopener">https://www.rfc-editor.org/info/rfc9649/</a></div>
+          <p class="res-desc"><strong>Supports:</strong> Dual-mode compression (VP8 lossy + LZ77 lossless) and RIFF container layout. <strong>Why open it:</strong> Shows how one web standard can handle both lossy photos and lossless graphics.</p>
+        </div>
+
+        <div class="resource-item">
+          <div class="res-header">
+            <span class="res-title">4. AV1 Image File Format (AVIF) v1.2.0</span>
+            <span class="res-tag">Official Standard &bull; 2025</span>
+          </div>
+          <div class="res-meta">Alliance for Open Media (AOMedia) &mdash; <a href="https://aomediacodec.github.io/av1-avif/v1.2.0.html" target="_blank" rel="noopener">https://aomediacodec.github.io/av1-avif/v1.2.0.html</a></div>
+          <p class="res-desc"><strong>Supports:</strong> AV1-based still image coding, HEIF packaging, and HDR support. <strong>Why open it:</strong> Good reference for seeing how newer image formats borrow video coding tools to shrink files further.</p>
+        </div>
+
+        <div class="resource-item">
+          <div class="res-header">
+            <span class="res-title">5. Image File Type and Format Guide</span>
+            <span class="res-tag">Technical Guide &bull; Ongoing</span>
+          </div>
+          <div class="res-meta">MDN Web Docs (Mozilla) &mdash; <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types" target="_blank" rel="noopener">MDN Documentation</a></div>
+          <p class="res-desc"><strong>Supports:</strong> Practical comparison of JPEG, PNG, WebP, and AVIF, plus browser support. <strong>Why open it:</strong> Easy-to-read guide that helps developers pick the right format for real websites.</p>
+        </div>
+
+        <div class="resource-item">
+          <div class="res-header">
+            <span class="res-title">6. Squoosh</span>
+            <span class="res-tag">Interactive Tool &bull; Ongoing</span>
+          </div>
+          <div class="res-meta">Google Chrome Labs &mdash; <a href="https://squoosh.app/" target="_blank" rel="noopener">squoosh.app</a> / <a href="https://github.com/GoogleChromeLabs/squoosh" target="_blank" rel="noopener">GitHub</a></div>
+          <p class="res-desc"><strong>Supports:</strong> Hands-on side-by-side comparison of file size and visual artifacts across MozJPEG, OxiPNG, WebP, and AVIF. <strong>Why open it:</strong> Lets you drop in any picture and see how quality settings change the file size right away.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Reflection & AI Use -->
+    <section>
+      <h2>Learning Reflection &amp; AI Use</h2>
+      <p>
+        Working on this section showed me that no single image format wins in every case—it always comes down to file size versus sharpness and device support. Before doing this project, I assumed "lossless" was always better and "lossy" meant blurry photos. After testing formats and reading the specs, I saw that a well-tuned lossy JPEG or AVIF looks almost identical to a PNG to human eyes while taking up a fraction of the space. One limitation of newer formats like AVIF is that encoding takes more CPU time than JPEG. By reading Wallace (1991) directly, I verified that JPEG's DCT step itself is reversible; the main data loss actually comes from the quantization step, where high-frequency values are divided and rounded to integers.
+      </p>
+      <div class="ai-note">
+        <strong>AI and Source Use:</strong> I used Gemini to help organize the page outline, check my English wording, and draft the HTML layout and SVG diagram. All technical facts, DOIs, and links were checked against the original ACM, W3C, IETF, AOMedia, and MDN pages listed above.
+      </div>
+    </section>
+  </main>
+
+  <footer>Multimedia Learning Hub Final Project &middot; Section 2: Image Compression Technologies</footer>
+
+</body>
+</html>
