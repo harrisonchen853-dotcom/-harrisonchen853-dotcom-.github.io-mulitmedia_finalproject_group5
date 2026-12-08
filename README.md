@@ -45,7 +45,7 @@ Superior technical efficiency does not guarantee immediate replacement of legacy
 
 *Figure 1: Practical decision tree for selecting multimedia compression formats across image, video, and audio domains, balancing bit-rate savings, latency, and cross-platform compatibility. (Grounded in Fraunhofer HHI 2021, IETF RFC 6716, and arXiv:2310.00788).*
 
-&gt; ### How to Use the Multimedia Compression Selection Decision Tree
+### How to Use the Multimedia Compression Selection Decision Tree
 &gt;
 &gt; Selecting an optimal compression technology requires balancing file size, perceptual quality, computational complexity, and cross-platform compatibility. Starting from the media type, this decision tree guides practitioners through key engineering trade-offs:
 &gt;
