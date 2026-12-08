@@ -41,7 +41,7 @@ Superior technical efficiency does not guarantee immediate replacement of legacy
 
 ## 2. Student-Created Technical Diagram: Compression Selection Decision Tree
 
-![Decision tree flowchart for selecting optimal image, video, and audio compression formats based on latency, quality, compatibility, and computational constraints.](images/multimedia_compression_decision_tree.png)
+![Decision tree flowchart for selecting optimal image, video, and audio compression formats based on latency, quality, compatibility, and computational constraints.]([images/multimedia_compression_decision_tree.png](https://github.com/harrisonchen853-dotcom/-harrisonchen853-dotcom-.github.io-mulitmedia_finalproject_group5/blob/main/section-5_multimedia_compression_decision_tree.png))
 
 *Figure 1: Practical decision tree for selecting multimedia compression formats across image, video, and audio domains, balancing bit-rate savings, latency, and cross-platform compatibility. (Grounded in Fraunhofer HHI 2021, IETF RFC 6716, and arXiv:2310.00788).*
 
