@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Section 5: Comparison of Compression Technologies | Multimedia Compression</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --accent: #2563eb;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background-color: var(--primary);
+      padding: 14px 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      margin: 0 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 32px auto;
+      padding: 0 20px 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      padding: 36px 32px;
+      border-radius: 12px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.18);
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.3;
+    }
+
+    header .meta {
+      margin: 0;
+      font-size: 0.98rem;
+      color: #dbeafe;
+    }
+
+    section {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    h2 {
+      color: var(--primary);
+      border-left: 5px solid var(--accent);
+      padding-left: 12px;
+      margin-top: 0;
+      margin-bottom: 18px;
+      font-size: 1.35rem;
+    }
+
+    h3 {
+      color: #0f172a;
+      margin-top: 22px;
+      margin-bottom: 10px;
+      font-size: 1.12rem;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+
+    figure {
+      margin: 20px 0;
+      text-align: center;
+      background-color: #f1f5f9;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    figcaption {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .narrative-box {
+      background-color: #f8fafc;
+      border-left: 4px solid #64748b;
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 16px;
+    }
+
+    .narrative-box ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .narrative-box li {
+      margin-bottom: 8px;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 12px;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    thead th {
+      background-color: #eff6ff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .case-card {
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+    }
+
+    .case-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .internal-links a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .internal-links a:hover {
+      text-decoration: underline;
+    }
+
+    ol.resource-list {
+      padding-left: 22px;
+    }
+
+    ol.resource-list li {
+      margin-bottom: 18px;
+    }
+
+    ol.resource-list a {
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 640px) {
+      section, header {
+        padding: 20px;
+      }
+      nav a {
+        display: inline-block;
+        margin: 4px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Group Navigation Menu -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="section-1.html">1. Compression Fundamentals</a>
+    <a href="section-2.html">2. Image Compression</a>
+    <a href="section-3.html">3. Video Compression</a>
+    <a href="section-4.html">4. Audio Compression</a>
+    <a href="section-5.html" class="active">5. Comparison</a>
+    <a href="section-6.html">6. Applications</a>
+    <a href="resources.html">Resources</a>
+    <a href="contributions.html">Contributions</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- 1. Title and Ownership -->
+    <header>
+      <h1>5. Comparison of Compression Technologies</h1>
+      <p class="meta">
+        <strong>Topic:</strong> Multimedia Compression |
+        <strong>Author:</strong> 陳柏皓 |
+        <strong>Student ID:</strong> 1140350
+      </p>
+    </header>
+
+    <main>
+
+      <!-- 2. Overview and Core Concepts -->
+      <section id="overview">
+        <h2>2. Overview and Core Concepts</h2>
+
+        <h3>2.1 The Compression Trade-offs</h3>
+        <p>
+          In multimedia communications, no single compression format excels under every condition. Practical codec selection always revolves around a three-way trade-off among <strong>file size (bit-rate), perceptual quality, and computational complexity</strong>.
+        </p>
+        <p>
+          In terms of <strong>file size and quality</strong>, next-generation codecs achieve substantial bandwidth savings through more refined prediction and transform mechanisms. For random access applications such as streaming and digital broadcasting, VVC (H.266) achieves an average bit-rate reduction of <strong>36%–37%</strong> compared to HEVC (H.265), while the royalty-free AV1 codec delivers <strong>10%–15%</strong> bit-rate savings over HEVC (which itself saves more than 50% bit-rate over H.264/AVC in subjective visual quality). In web imaging, where images accounted for <strong>41%</strong> of global web page transfer data in 2023, modern formats such as WebP and AVIF reduce page load times by <strong>21%</strong> and <strong>15%</strong>, respectively, compared to compressed JPEG.
+        </p>
+        <p>
+          However, higher compression efficiency typically comes at the cost of increased <strong>computational complexity and latency</strong>. Empirical benchmarks show that the VVC reference encoder (VTM) requires more than <strong>9 times (959%)</strong> the encoding time of HEVC (HM), with decoding time increasing by <strong>82%</strong>. Similarly, AV1's encoding time exceeds <strong>3 times (317%)</strong> that of HEVC, and its two-pass encoding mode introduces additional latency unsuitable for live streaming. By contrast, in interactive audio, Opus combines a linear prediction layer (SILK) and a Modified Discrete Cosine Transform layer (CELT) to keep algorithmic latency between <strong>5 ms and 65.2 ms</strong>, while allowing developers to tune CPU load versus audio quality dynamically using a complexity scale from 0 to 10.
+        </p>
+
+        <h3>2.2 Cross-Platform Interoperability and Ecosystem Adoption</h3>
+        <p>
+          Superior technical efficiency does not guarantee immediate replacement of legacy standards; <strong>browser support, hardware decoding availability, and ecosystem standardization</strong> ultimately determine real-world adoption. Although WebP and AVIF outperform traditional formats across all five major browsers (Chrome, Edge, Safari, Opera, and Firefox), large-scale web crawling shows that JPEG and PNG still dominate the web, with WebP adoption hovering around only <strong>4%</strong>. In audio, the IETF-standardized Opus codec decouples encoder and decoder sampling rates, ensuring seamless interoperability across diverse bandwidths and channel configurations.
+        </p>
+      </section>
+
+      <!-- 3. Student-Created Technical Diagram -->
+      <section id="diagram">
+        <h2>3. Student-Created Technical Diagram: Compression Selection Decision Tree</h2>
+        <figure>
+          <img src="images/multimedia_compression_decision_tree.png"
+               alt="Decision tree flowchart for selecting optimal image, video, and audio compression formats based on latency, quality, compatibility, and computational constraints.">
+          <figcaption>
+            Figure 1: Practical decision tree for selecting multimedia compression formats across image, video, and audio domains, balancing bit-rate savings, latency, and cross-platform compatibility. (Grounded in Fraunhofer HHI 2021, IETF RFC 6716, and arXiv:2310.00788).
+          </figcaption>
+        </figure>
+
+        <div class="narrative-box">
+          <h3>How to Use the Multimedia Compression Selection Decision Tree</h3>
+          <p>
+            Selecting an optimal compression technology requires balancing file size, perceptual quality, computational complexity, and cross-platform compatibility. Starting from the media type, this decision tree guides practitioners through key engineering trade-offs:
+          </p>
+          <ul>
+            <li><strong>Image Branch:</strong> If lossless quality or alpha transparency is required, <strong>PNG</strong> or <strong>Lossless WebP</strong> is recommended. For lossy web delivery, <strong>AVIF</strong> and <strong>WebP</strong> should be prioritized—achieving 15% to 21% faster page load times across major browsers compared to compressed <strong>JPEG</strong>—while retaining JPEG as a universal fallback for legacy environments.</li>
+            <li><strong>Video Branch:</strong> For real-time, low-latency interactive applications, encoders configured with low-latency profiles (such as <strong>HEVC</strong> or <strong>H.264</strong>) remain essential. For Video-on-Demand (VOD) and streaming where offline encoding time is acceptable, <strong>AV1</strong> offers a royalty-free solution with 10%–15% bit-rate savings over HEVC, whereas <strong>VVC (H.266)</strong> delivers the highest compression efficiency (36%–37% bit-rate savings over HEVC) at the expense of significantly higher CPU/decoding complexity. <strong>HEVC / H.264</strong> remains the safest choice when broad legacy hardware compatibility is required.</li>
+            <li><strong>Audio Branch:</strong> For real-time voice communication and VoIP/WebRTC, <strong>Opus</strong> is the ideal standard, offering ultra-low algorithmic latency (5–65.2 ms) and seamless bit-rate scaling from 6 to 510 kbps. For music archival or high-fidelity streaming, <strong>FLAC</strong> provides lossless preservation, while high-bitrate <strong>Opus</strong> or <strong>AAC</strong> delivers transparent perceptual quality.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. Structured Synthesis and Comparison Tables -->
+      <section id="comparison-tables">
+        <h2>4. Structured Synthesis and Comparison Tables</h2>
+
+        <h3>Table 1: Cross-Media Compression Format Comparison</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Media Type</th>
+                <th>Format / Codec</th>
+                <th>Key Architecture &amp; Features</th>
+                <th>Compression Efficiency (Empirical)</th>
+                <th>Complexity, Latency &amp; Compatibility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Image</strong></td>
+                <td><strong>JPEG / PNG</strong></td>
+                <td>Legacy lossy (JPEG) and lossless (PNG) standards</td>
+                <td>Higher bandwidth usage; serves as the baseline for web imagery</td>
+                <td>Dominates real-world web usage; universal native platform compatibility</td>
+              </tr>
+              <tr>
+                <td><strong>Image</strong></td>
+                <td><strong>WebP / AVIF</strong></td>
+                <td>Modern web formats supporting lossy, lossless, and advanced intra coding</td>
+                <td>Reduces web page load times by <strong>21%</strong> (WebP) and <strong>15%</strong> (AVIF) vs. compressed JPEG</td>
+                <td>Strong performance across 5 major browsers, yet real-world web adoption remains low (~<strong>4%</strong> for WebP)</td>
+              </tr>
+              <tr>
+                <td><strong>Image</strong></td>
+                <td><strong>JPEG XL / JPEG AI</strong></td>
+                <td>Next-generation and AI-driven standards led by ISO/IEC JPEG Working Group</td>
+                <td>Engineered for high-efficiency compression and future visual modalities (JPEG AI standardized in 2025)</td>
+                <td>Emerging standards transitioning into broader browser and hardware ecosystems</td>
+              </tr>
+              <tr>
+                <td><strong>Video</strong></td>
+                <td><strong>HEVC (H.265)</strong></td>
+                <td>ITU-T / ISO/IEC international standard (2013)</td>
+                <td>40%–45% objective (PSNR) and &gt;50% subjective bit-rate savings over H.264/AVC</td>
+                <td>Serves as the 100% runtime baseline; mature hardware and cross-platform decoding support</td>
+              </tr>
+              <tr>
+                <td><strong>Video</strong></td>
+                <td><strong>AV1</strong></td>
+                <td>Royalty-free open codec by Alliance for Open Media (AOM), derived from VP9</td>
+                <td><strong>10%–15%</strong> bit-rate savings over HEVC in random access (<strong>14%</strong> for UHD)</td>
+                <td>Encoding time is <strong>317%</strong> of HEVC; decoding time is only <strong>66%</strong> (34% faster than HEVC); two-pass mode adds latency</td>
+              </tr>
+              <tr>
+                <td><strong>Video</strong></td>
+                <td><strong>VVC (H.266)</strong></td>
+                <td>Next-generation ITU-T / ISO/IEC standard (approved 2020)</td>
+                <td><strong>36%–37%</strong> bit-rate savings over HEVC (<strong>42%</strong> for UHD) and <strong>25%–29%</strong> over AV1</td>
+                <td>Encoding time reaches <strong>959%</strong> of HEVC (~3x AV1); decoding time is <strong>182%</strong> (~2.7x AV1)</td>
+              </tr>
+              <tr>
+                <td><strong>Audio</strong></td>
+                <td><strong>Opus</strong></td>
+                <td>IETF RFC 6716 hybrid codec combining SILK (LP) and CELT (MDCT)</td>
+                <td>Scales seamlessly from <strong>6 kbit/s</strong> narrowband speech to <strong>510 kbit/s</strong> fullband stereo music</td>
+                <td>Ultra-low algorithmic delay (<strong>5–65.2 ms</strong>); 0–10 complexity tuning and in-band FEC for packet loss</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Table 2: Practical Media Compression Selection Guide</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Use Case / Scenario</th>
+                <th>Recommended Format / Stack</th>
+                <th>Engineering Rationale (Source-Grounded)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Real-Time Voice &amp; Video Conferencing</strong><br>(VoIP, WebRTC, Online Classes)</td>
+                <td><strong>Opus</strong> (with 20 ms low-latency frames)</td>
+                <td>Delivers 5–65.2 ms algorithmic delay, switches seamlessly between speech (SILK) and music (CELT), and provides built-in Forward Error Correction (FEC) against packet loss.</td>
+              </tr>
+              <tr>
+                <td><strong>High-Definition Video-on-Demand</strong><br>(4K UHD Streaming)</td>
+                <td><strong>AV1</strong> or <strong>VVC (H.266)</strong> (paired with VMAF optimization)</td>
+                <td>VOD workflows tolerate longer offline encoding times to capture 10%–42% bandwidth savings; platforms should use <strong>VMAF</strong> instead of PSNR to construct optimal bitrate-quality convex hulls.</td>
+              </tr>
+              <tr>
+                <td><strong>Web Image Load Optimization</strong></td>
+                <td><strong>WebP / AVIF</strong> (with <strong>JPEG</strong> fallback)</td>
+                <td>WebP and AVIF accelerate page load speeds by 21% and 15% across major browsers, while retaining JPEG via the HTML <code>&lt;picture&gt;</code> element ensures compatibility with legacy clients.</td>
+              </tr>
+              <tr>
+                <td><strong>Live Broadcast &amp; Low-Latency Streaming</strong></td>
+                <td><strong>HEVC</strong> or single-pass low-latency encoder profiles</td>
+                <td>Avoids the multi-pass latency and extreme encoding runtime of VTM/AV1 reference settings while maintaining 1–2 second Random Access Points (IRAP) for rapid channel switching.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. Real-World Applications -->
+      <section id="applications">
+        <h2>5. Real-World Applications</h2>
+
+        <div class="case-card">
+          <h3>Case 1: Netflix's VMAF Perceptual Quality Assessment and Dynamic Optimizer</h3>
+          <p>
+            Netflix engineering teams observed that traditional metrics such as PSNR and SSIM fail to correlate reliably with human visual perception of compression artifacts and scaling blur. To address this, Netflix developed and open-sourced <strong>VMAF (Video Multi-method Assessment Fusion)</strong>, a machine-learning-based perceptual quality metric (scored 0–100, where ~85 indicates good visual quality). In production, VMAF is used to benchmark codecs (H.264, HEVC, AV1) along their Pareto fronts and power Netflix's <strong>Dynamic Optimizer</strong>, which tailors per-shot resolution and bitrate ladders for specific viewing conditions (e.g., 1080p TV at 3H distance, mobile devices at &gt;3H, and 4K TVs at 1.5H).
+          </p>
+        </div>
+
+        <div class="case-card">
+          <h3>Case 2: Cross-Browser Web Image Optimization Strategy</h3>
+          <p>
+            According to empirical research by Benedikt Dornauer and Michael Felderer (2023), images constitute <strong>41%</strong> of web page transfer volume, directly impacting user experience and bandwidth costs. Testing across Chrome, Edge, Safari, Opera, and Firefox confirmed that WebP and AVIF speed up page load times by <strong>21%</strong> and <strong>15%</strong>, respectively, compared to JPEG. Consequently, modern front-end engineers implement responsive delivery using the HTML5 <code>&lt;picture&gt;</code> element—serving AVIF or WebP to modern browsers while falling back to JPEG for legacy compatibility.
+          </p>
+        </div>
+      </section>
+
+      <!-- 6. Annotated External Resources -->
+      <section id="resources">
+        <h2>6. Annotated External Resources</h2>
+        <ol class="resource-list">
+          <li>
+            <strong>Compression efficiency analysis of AV1, VVC, and HEVC for random access applications</strong> (Academic Paper)<br>
+            <strong>Authors / Organization:</strong> Tung Nguyen, Detlev Marpe (Fraunhofer HHI / APSIPA, 2021)<br>
+            <strong>URL:</strong> <a href="https://upload.wikimedia.org/wikipedia/commons/1/19/Compression-efficiency-analysis-of-av1-vvc-and-hevc-for-random-access-applications.pdf" target="_blank" rel="noopener noreferrer">https://upload.wikimedia.org/wikipedia/commons/1/19/Compression-efficiency-analysis-of-av1-vvc-and-hevc-for-random-access-applications.pdf</a><br>
+            <strong>Supported Concepts:</strong> Rate-distortion (RD) curves, bit-rate savings, and encoding/decoding runtime complexity of AV1, VVC, and HEVC in random access configurations.<br>
+            <strong>Why Recommended:</strong> Authored by Fraunhofer HHI using standardized JVET Common Test Conditions (CTC), providing reproducible and objective quantitative benchmarks across modern video codecs.
+          </li>
+          <li>
+            <strong>RFC 6716: Definition of the Opus Audio Codec</strong> (Internet Technical Standard)<br>
+            <strong>Authors / Organization:</strong> JM. Valin, K. Vos, T. Terriberry (IETF, 2012)<br>
+            <strong>URL:</strong> <a href="https://www.rfc-editor.org/info/rfc6716" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/info/rfc6716</a><br>
+            <strong>Supported Concepts:</strong> Hybrid SILK/CELT architecture, dynamic bit-rate scaling (6–510 kbit/s), algorithmic latency (5–65.2 ms), and cross-bandwidth interoperability.<br>
+            <strong>Why Recommended:</strong> The official IETF standard defining the mathematical models, packet structure, and complexity controls of the core audio codec powering WebRTC and real-time communications.
+          </li>
+          <li>
+            <strong>Web Image Formats: Assessment of Their Real-World-Usage and Performance across Popular Web Browsers</strong> (Academic Paper)<br>
+            <strong>Authors / Organization:</strong> Benedikt Dornauer, Michael Felderer (arXiv:2310.00788 / PROFES, 2023)<br>
+            <strong>URL:</strong> <a href="https://arxiv.org/abs/2310.00788" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2310.00788</a><br>
+            <strong>Supported Concepts:</strong> Browser rendering performance of JPEG, PNG, WebP, and AVIF across five major browsers, contrasted with real-world web adoption rates.<br>
+            <strong>Why Recommended:</strong> Combines large-scale web crawling with controlled browser benchmarks, quantifying the gap between theoretical format efficiency and practical industry adoption.
+          </li>
+          <li>
+            <strong>VMAF: The Journey Continues</strong> (Industry Engineering Report)<br>
+            <strong>Authors / Organization:</strong> Zhi Li, Christos Bampis et al. (Netflix Technology Blog, 2018)<br>
+            <strong>URL:</strong> <a href="https://netflixtechblog.com/vmaf-the-journey-continues-44b51ee9ed12" target="_blank" rel="noopener noreferrer">https://netflixtechblog.com/vmaf-the-journey-continues-44b51ee9ed12</a><br>
+            <strong>Supported Concepts:</strong> Perceptual video quality assessment (VMAF), viewing distance models (1080p, mobile, 4K), and dynamic encoding optimization.<br>
+            <strong>Why Recommended:</strong> Explains how Netflix bridges the gap between traditional PSNR metrics and human visual perception, detailing best practices and limitations for codec comparison.
+          </li>
+          <li>
+            <strong>JPEG Official Web Site</strong> (International Standards Organization)<br>
+            <strong>Organization:</strong> ISO/IEC JTC 1/SC 29/WG 1 (Joint Photographic Experts Group)<br>
+            <strong>URL:</strong> <a href="https://jpeg.org/" target="_blank" rel="noopener noreferrer">https://jpeg.org/</a><br>
+            <strong>Supported Concepts:</strong> Evolution of international image compression standards, including JPEG 1, JPEG 2000, JPEG XL, JPEG AI, and JPEG Trust.<br>
+            <strong>Why Recommended:</strong> The authoritative portal for the international JPEG committee, offering primary updates on emerging AI-driven image coding (JPEG AI) and digital media trust standards.
+          </li>
+        </ol>
+      </section>
+
+      <!-- 7. Conceptual Connections to Other Sections -->
+      <section id="connections" class="internal-links">
+        <h2>7. Conceptual Connections to Other Sections</h2>
+        <p>
+          While this section evaluates the macro-level loading speed and file-size trade-offs of web image formats like JPEG and AVIF, the underlying Discrete Cosine Transform (DCT), quantization tables, and lossless prediction mechanisms are covered in detail in <a href="section-2.html">Section 2: Image Compression Technologies</a>.
+        </p>
+        <p>
+          Our comparison highlights how VVC and AV1 achieve 10%–37% bit-rate savings under random access (IRAP) constraints; to understand how inter-frame prediction, motion estimation, and I/P/B frame structures enable these gains, refer to <a href="section-3.html">Section 3: Video Compression Technologies</a>.
+        </p>
+        <p>
+          Finally, to explore the psychoacoustic principles and perceptual coding foundations that allow Opus to scale dynamically between 6 and 510 kbit/s across its SILK and CELT layers, visit <a href="section-4.html">Section 4: Audio Compression Technologies</a>.
+        </p>
+      </section>
+
+      <!-- 8. Learning Reflection -->
+      <section id="reflection">
+        <h2>8. Learning Reflection</h2>
+
+        <h3>8.1 Key Takeaways</h3>
+        <p>
+          Comparing compression standards across image, video, and audio domains revealed that multimedia engineering is fundamentally an exercise in balancing trade-offs. Previously, I assumed codec evolution was solely about minimizing file size. Examining empirical benchmarks and IETF/ITU specifications demonstrated that production decisions must equally weigh encoding/decoding compute costs, real-time latency, viewing distance, and cross-platform compatibility.
+        </p>
+
+        <h3>8.2 Technical Limitations and Common Misconceptions</h3>
+        <p>
+          A widespread misconception is that <strong>"next-generation formats with higher compression ratios (such as VVC or AVIF) should immediately replace older standards in all scenarios."</strong> In reality, although VVC saves 36%–37% bit-rate over HEVC, its reference encoder requires nearly 10x the encoding time and 1.82x the decoding time, making it impractical for compute-constrained live streaming or legacy mobile hardware. Similarly, quality metrics have limitations: while VMAF outperforms PSNR, it still lacks full chroma feature support for HDR/wide-color-gamut evaluation and cannot capture temporal rebuffering effects across long video sessions.
+        </p>
+
+        <h3>8.3 Verified Claim and Source</h3>
+        <p>
+          <strong>Verified Claim:</strong> In random access streaming and broadcast applications, both AV1 and VVC (H.266) outperform HEVC (H.265) in compression efficiency—with VVC achieving <strong>36%–37%</strong> bit-rate savings and AV1 achieving <strong>10%–15%</strong> savings—at the cost of VVC requiring roughly <strong>300%</strong> of AV1's encoding runtime and <strong>270%</strong> of AV1's decoding runtime.<br>
+          <strong>Verification Source:</strong> Tung Nguyen &amp; Detlev Marpe (Fraunhofer HHI), <em>Compression efficiency analysis of AV1, VVC, and HEVC for random access applications</em>, APSIPA Transactions on Signal and Information Processing (2021).
+        </p>
+      </section>
+
+      <!-- 9. AI and Source Use Statement -->
+      <section id="ai-statement">
+        <h2>9. AI and Source Use Statement</h2>
+        <p>
+          During the creation of this webpage, <strong>Gemini</strong> was used to assist in structuring the page outline, organizing the cross-media comparison tables, generating the decision tree diagram (<em>Figure 1</em>), and refining the English technical prose. All technical specifications, bit-rate savings percentages, algorithmic latency figures, and real-world case studies were manually verified against the five authoritative academic papers, IETF standards, and official standards documentation listed above to ensure accuracy and academic integrity.
+        </p>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>Group 5 — Theme 1: Multimedia Compression | Section 5: Comparison of Compression Technologies</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
