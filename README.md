@@ -19,13 +19,13 @@
 ## [4. Audio Compression Technologies](https://harrisonchen853-dotcom.github.io/-harrisonchen853-dotcom-.github.io-mulitmedia_finalproject_group5/section-4.html)
 ## 5. Compression of Compression Technologies
 
-**Theme 1:** Multimedia Compression | **Author:** [陳柏皓] | **Student ID:** [1140350]
+### 1. Compression of Compression Technologies | **Author:** [陳柏皓] | **Student ID:** [1140350]
 
 ---
 
-### 1. Overview and Core Concepts
+### 2. Overview and Core Concepts
 
-#### 1.1 The Compression Trade-offs
+#### 2.1 The Compression Trade-offs
 
 In multimedia communications, no single compression format excels under every condition. Practical codec selection always revolves around a three-way trade-off among **file size (bit-rate), perceptual quality, and computational complexity**.
 
@@ -33,13 +33,13 @@ In terms of **file size and quality**, next-generation codecs achieve substantia
 
 However, higher compression efficiency typically comes at the cost of increased **computational complexity and latency**. Empirical benchmarks show that the VVC reference encoder (VTM) requires more than **9 times (959%)** the encoding time of HEVC (HM), with decoding time increasing by **82%**. Similarly, AV1's encoding time exceeds **3 times (317%)** that of HEVC, and its two-pass encoding mode introduces additional latency unsuitable for live streaming. By contrast, in interactive audio, Opus combines a linear prediction layer (SILK) and a Modified Discrete Cosine Transform layer (CELT) to keep algorithmic latency between **5 ms and 65.2 ms**, while allowing developers to tune CPU load versus audio quality dynamically using a complexity scale from 0 to 10.
 
-#### 1.2 Cross-Platform Interoperability and Ecosystem Adoption
+#### 2.2 Cross-Platform Interoperability and Ecosystem Adoption
 
 Superior technical efficiency does not guarantee immediate replacement of legacy standards; **browser support, hardware decoding availability, and ecosystem standardization** ultimately determine real-world adoption. Although WebP and AVIF outperform traditional formats across all five major browsers (Chrome, Edge, Safari, Opera, and Firefox), large-scale web crawling shows that JPEG and PNG still dominate the web, with WebP adoption hovering around only **4%**. In audio, the IETF-standardized Opus codec decouples encoder and decoder sampling rates, ensuring seamless interoperability across diverse bandwidths and channel configurations.
 
 ---
 
-### 2. Student-Created Technical Diagram: Compression Selection Decision Tree
+### 3. Student-Created Technical Diagram: Compression Selection Decision Tree
 
 ![Decision tree flowchart for selecting optimal image, video, and audio compression formats based on latency, quality, compatibility, and computational constraints.](https://duk.tw/OaUU68.png)
 
@@ -55,7 +55,7 @@ Superior technical efficiency does not guarantee immediate replacement of legacy
 
 ---
 
-### 3. Structured Synthesis and Comparison Tables
+### 4. Structured Synthesis and Comparison Tables
 
 #### Table 1: Cross-Media Compression Format Comparison
 
@@ -80,7 +80,7 @@ Superior technical efficiency does not guarantee immediate replacement of legacy
 
 ---
 
-### 4. Real-World Applications
+### 5. Real-World Applications
 
 #### Case 1: Netflix's VMAF Perceptual Quality Assessment and Dynamic Optimizer
 
@@ -92,34 +92,7 @@ According to empirical research by Benedikt Dornauer and Michael Felderer (2023)
 
 ---
 
-### 5. Conceptual Connections to Other Sections
-
-While this section evaluates the macro-level loading speed and file-size trade-offs of web image formats like JPEG and AVIF, the underlying Discrete Cosine Transform (DCT), quantization tables, and lossless prediction mechanisms are covered in detail in [Section 2: Image Compression Technologies](section-2.html).
-
-Our comparison highlights how VVC and AV1 achieve 10%–37% bit-rate savings under random access (IRAP) constraints; to understand how inter-frame prediction, motion estimation, and I/P/B frame structures enable these gains, refer to [Section 3: Video Compression Technologies](section-3.html).
-
-Finally, to explore the psychoacoustic principles and perceptual coding foundations that allow Opus to scale dynamically between 6 and 510 kbit/s across its SILK and CELT layers, visit [Section 4: Audio Compression Technologies](section-4.html).
-
----
-
-### 6. Learning Reflection
-
-#### 6.1 Key Takeaways
-
-Comparing compression standards across image, video, and audio domains revealed that multimedia engineering is fundamentally an exercise in balancing trade-offs. Previously, I assumed codec evolution was solely about minimizing file size. Examining empirical benchmarks and IETF/ITU specifications demonstrated that production decisions must equally weigh encoding/decoding compute costs, real-time latency, viewing distance, and cross-platform compatibility.
-
-#### 6.2 Technical Limitations and Common Misconceptions
-
-A widespread misconception is that **"next-generation formats with higher compression ratios (such as VVC or AVIF) should immediately replace older standards in all scenarios."** In reality, although VVC saves 36%–37% bit-rate over HEVC, its reference encoder requires nearly 10x the encoding time and 1.82x the decoding time, making it impractical for compute-constrained live streaming or legacy mobile hardware. Similarly, quality metrics have limitations: while VMAF outperforms PSNR, it still lacks full chroma feature support for HDR/wide-color-gamut evaluation and cannot capture temporal rebuffering effects across long video sessions.
-
-#### 6.3 Verified Claim and Source
-
-- **Verified Claim:** In random access streaming and broadcast applications, both AV1 and VVC (H.266) outperform HEVC (H.265) in compression efficiency—with VVC achieving **36%–37%** bit-rate savings and AV1 achieving **10%–15%** savings—at the cost of VVC requiring roughly **300%** of AV1's encoding runtime and **270%** of AV1's decoding runtime.
-- **Verification Source:** Tung Nguyen &amp; Detlev Marpe (Fraunhofer HHI), *Compression efficiency analysis of AV1, VVC, and HEVC for random access applications*, APSIPA Transactions on Signal and Information Processing (2021).
-
----
-
-### 7. Annotated External Resources
+### 6. Annotated External Resources
 
 1. **Compression efficiency analysis of AV1, VVC, and HEVC for random access applications** (Academic Paper)
    - **Authors / Organization:** Tung Nguyen, Detlev Marpe (Fraunhofer HHI / APSIPA, 2021)
@@ -153,7 +126,34 @@ A widespread misconception is that **"next-generation formats with higher compre
 
 ---
 
-### 8. AI and Source Use Statement
+### 7. Conceptual Connections to Other Sections
+
+While this section evaluates the macro-level loading speed and file-size trade-offs of web image formats like JPEG and AVIF, the underlying Discrete Cosine Transform (DCT), quantization tables, and lossless prediction mechanisms are covered in detail in [Section 2: Image Compression Technologies](section-2.html).
+
+Our comparison highlights how VVC and AV1 achieve 10%–37% bit-rate savings under random access (IRAP) constraints; to understand how inter-frame prediction, motion estimation, and I/P/B frame structures enable these gains, refer to [Section 3: Video Compression Technologies](section-3.html).
+
+Finally, to explore the psychoacoustic principles and perceptual coding foundations that allow Opus to scale dynamically between 6 and 510 kbit/s across its SILK and CELT layers, visit [Section 4: Audio Compression Technologies](section-4.html).
+
+---
+
+### 8. Learning Reflection
+
+#### 8.1 Key Takeaways
+
+Comparing compression standards across image, video, and audio domains revealed that multimedia engineering is fundamentally an exercise in balancing trade-offs. Previously, I assumed codec evolution was solely about minimizing file size. Examining empirical benchmarks and IETF/ITU specifications demonstrated that production decisions must equally weigh encoding/decoding compute costs, real-time latency, viewing distance, and cross-platform compatibility.
+
+#### 8.2 Technical Limitations and Common Misconceptions
+
+A widespread misconception is that **"next-generation formats with higher compression ratios (such as VVC or AVIF) should immediately replace older standards in all scenarios."** In reality, although VVC saves 36%–37% bit-rate over HEVC, its reference encoder requires nearly 10x the encoding time and 1.82x the decoding time, making it impractical for compute-constrained live streaming or legacy mobile hardware. Similarly, quality metrics have limitations: while VMAF outperforms PSNR, it still lacks full chroma feature support for HDR/wide-color-gamut evaluation and cannot capture temporal rebuffering effects across long video sessions.
+
+#### 8.3 Verified Claim and Source
+
+- **Verified Claim:** In random access streaming and broadcast applications, both AV1 and VVC (H.266) outperform HEVC (H.265) in compression efficiency—with VVC achieving **36%–37%** bit-rate savings and AV1 achieving **10%–15%** savings—at the cost of VVC requiring roughly **300%** of AV1's encoding runtime and **270%** of AV1's decoding runtime.
+- **Verification Source:** Tung Nguyen &amp; Detlev Marpe (Fraunhofer HHI), *Compression efficiency analysis of AV1, VVC, and HEVC for random access applications*, APSIPA Transactions on Signal and Information Processing (2021).
+
+---
+
+### 9. AI and Source Use Statement
 
 During the creation of this webpage, **Gemini** was used to assist in structuring the page outline, organizing the cross-media comparison tables, generating the decision tree diagram (*Figure 1*), and refining the English technical prose. All technical specifications, bit-rate savings percentages, algorithmic latency figures, and real-world case studies were manually verified against the five authoritative academic papers, IETF standards, and official standards documentation listed above to ensure accuracy and academic integrity.
 
