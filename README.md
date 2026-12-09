@@ -17,7 +17,7 @@
 ## [2. Image Compression Technologies](https://harrisonchen853-dotcom.github.io/-harrisonchen853-dotcom-.github.io-mulitmedia_finalproject_group5/section-2.html)
 ## [3. Video Compression Technologies](https://harrisonchen853-dotcom.github.io/-harrisonchen853-dotcom-.github.io-mulitmedia_finalproject_group5/section-3.html)
 ## [4. Audio Compression Technologies](https://harrisonchen853-dotcom.github.io/-harrisonchen853-dotcom-.github.io-mulitmedia_finalproject_group5/section-4.html)
-## 5. Compression of Compression Technologies
+## [5. Compression of Compression Technologies](https://harrisonchen853-dotcom.github.io/-harrisonchen853-dotcom-.github.io-mulitmedia_finalproject_group5/section-5.html)
 
 ### 1. Compression of Compression Technologies | **Author:** [陳柏皓] | **Student ID:** [1140350]
 
