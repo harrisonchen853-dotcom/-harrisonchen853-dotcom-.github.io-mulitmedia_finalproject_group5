@@ -24,10 +24,10 @@
 
       <h2>Core Concepts</h2>
       <p>
-        Uncompressed digital video requires enormous bandwidth: a single 1080p stream at 30 frames per second (24-bit RGB) needs roughly 1.49 Gbps, or over 11 GB per minute. Modern video codecs shrink this by more than 100× into typical streaming <strong>bitrates</strong> of 3–8 Mbps (for 1080p) by exploiting both <em>spatial redundancy</em> within each frame and <em>temporal redundancy</em> across consecutive frames. Bitrate—measured in kbps or Mbps—directly governs the trade-off between file size, network bandwidth, and visual fidelity, whether controlled at a constant bitrate (CBR) or variable bitrate (VBR).
+        Uncompressed digital video requires enormous bandwidth: a single 1080p stream at 30 frames per second (24-bit RGB) needs roughly <strong>1.49 Gbps</strong>, or over <strong>11 GB per minute</strong>. Modern video codecs shrink this by <strong>more than 100×</strong> into typical streaming <strong>bitrates</strong> of <strong>3–8 Mbps</strong> (for 1080p) by exploiting both <strong>spatial redundancy</strong> within each frame and <strong>temporal redundancy</strong> across consecutive frames. Bitrate—measured in kbps or Mbps—directly governs the trade-off between file size, network bandwidth, and visual fidelity, whether controlled at a constant bitrate (CBR) or variable bitrate (VBR).
       </p>
       <p>
-        The key to video compression is <strong>inter-frame prediction</strong> using <strong>motion estimation and motion compensation</strong>. Because neighboring frames usually share the same background and slowly moving objects, the encoder divides each frame into blocks, searches previously decoded reference frames for the closest match, and records a compact <em>motion vector</em> plus the small pixel difference (<em>residual</em>). The residual then undergoes an integer transform (such as DCT), lossy quantization, and entropy coding (such as CABAC). Inside the encoder, an in-loop reconstruction path—with filters like Deblocking, Sample Adaptive Offset (SAO), or CDEF—keeps the encoder's reference buffer synchronized with the decoder.
+        The key to video compression is <strong>inter-frame prediction</strong> using <strong>motion estimation and motion compensation</strong>. Because neighboring frames usually share the same background and slowly moving objects, the encoder divides each frame into blocks, searches previously decoded reference frames for the closest match, and records a compact <strong>motion vector</strong> plus the small pixel difference (<strong>residual</strong>). The residual then undergoes an integer transform (such as DCT), <strong>lossy quantization</strong>, and <strong>entropy coding (such as CABAC)</strong>. Inside the encoder, an <strong>in-loop reconstruction path</strong>—with filters like Deblocking, Sample Adaptive Offset (SAO), or CDEF—keeps the encoder's reference buffer synchronized with the decoder.
       </p>
       <p>
         To balance compression ratio and random access (seeking), frames are grouped into a Group of Pictures (GOP) using three <strong>picture types</strong>: <strong>I-frames</strong> (intra-coded keyframes decoded independently, largest size), <strong>P-frames</strong> (predicted forward from earlier reference frames, medium size), and <strong>B-frames</strong> (bi-directionally predicted from both past and future reference frames, smallest size). Across generations, <strong>H.264/AVC</strong> popularized variable block-size motion compensation (16×16 down to 4×4) and network-friendly NAL units; <strong>H.265/HEVC</strong> replaced 16×16 macroblocks with flexible 64×64 Coding Tree Units (CTUs) to target roughly 50% bitrate savings at similar perceptual quality; and <strong>AV1</strong> introduced royalty-free open coding with up to 128×128 superblocks, advanced motion models, and film grain synthesis for modern high-efficiency web streaming.
@@ -60,9 +60,9 @@
           </tr>
           <tr>
             <td><strong>Block Partitioning</strong></td>
-            <td>Fixed 16×16 macroblocks subdivided down to 4×4 blocks</td>
-            <td>Quadtree Coding Tree Units (CTUs) up to 64×64 pixels</td>
-            <td>Recursive 10-way partition superblocks up to 128×128 pixels</td>
+            <td>Fixed <strong>16×16 macroblocks</strong> subdivided down to 4×4 blocks</td>
+            <td>Quadtree Coding Tree Units (CTUs) up to <strong>64×64 pixels</strong></td>
+            <td>Recursive 10-way partition superblocks up to <strong>128×128 pixels</strong></td>
           </tr>
           <tr>
             <td><strong>Intra &amp; Inter Prediction</strong></td>
@@ -85,14 +85,14 @@
           <tr>
             <td><strong>Bitrate Efficiency &amp; Complexity</strong></td>
             <td>Baseline reference; fast encoding and universal hardware decode</td>
-            <td>~50% lower bitrate than H.264 at similar quality; higher encode cost</td>
-            <td>Further ~25–30% bitrate savings over HEVC/VP9 in VOD; highest encode cost</td>
+            <td><strong>~50% lower bitrate</strong> than H.264 at similar quality; higher encode cost</td>
+            <td>Further <strong>~25–30% bitrate savings</strong> over HEVC/VP9 in VOD; <strong>highest encode cost</strong></td>
           </tr>
           <tr>
             <td><strong>Licensing &amp; Ecosystem</strong></td>
             <td>Patented (widely licensed); universal browser, TV, and mobile support</td>
             <td>Complex patent pools; strong in 4K UHD TVs, Blu-ray, and Apple HLS</td>
-            <td>Royalty-free; rapidly growing hardware decode on modern TVs, phones, and browsers</td>
+            <td><strong>Royalty-free</strong>; rapidly growing hardware decode on modern TVs, phones, and browsers</td>
           </tr>
         </tbody>
       </table>
@@ -101,11 +101,11 @@
       <h2>Real-World Applications</h2>
       <ol>
         <li>
-          <strong>4K HDR &amp; Adaptive Bitrate Streaming (Apple HLS Dual-Codec Delivery):</strong> Real streaming platforms rarely rely on a single video codec because older devices lack newer hardware decoders. Apple's official HLS Authoring Specification explicitly supports delivering both H.264/AVC (High Profile) for broad backward compatibility and H.265/HEVC (Main 10 Profile in fragmented MP4) for 4K Ultra HD and HDR (HDR10, HLG, Dolby Vision) streams within the same multivariant playlist, allowing each client to choose the most efficient stream it can decode.<br>
+          <strong>4K HDR &amp; Adaptive Bitrate Streaming (Apple HLS Dual-Codec Delivery):</strong> Real streaming platforms rarely rely on a single video codec because older devices lack newer hardware decoders. Apple's official HLS Authoring Specification explicitly supports delivering both <strong>H.264/AVC</strong> (High Profile) for broad backward compatibility and <strong>H.265/HEVC</strong> (Main 10 Profile in fragmented MP4) for <strong>4K Ultra HD and HDR</strong> (HDR10, HLG, Dolby Vision) streams within the same multivariant playlist, allowing each client to choose the most efficient stream it can decode.<br>
           Sources: <a href="https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices" target="_blank">Apple HLS Authoring Specification</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs" target="_blank">MDN Web Video Codec Guide</a>.
         </li>
         <li>
-          <strong>Large-Scale Web Video Delivery &amp; Real-Time Conferencing (AV1 vs. H.264):</strong> High-volume streaming services such as YouTube and Netflix have deployed royalty-free AV1 across browsers, mobile apps, and smart TVs to cut transmission bitrates and reduce buffering on constrained networks—especially for high-resolution VOD where heavy one-time encoding pays off across millions of views. By contrast, real-time browser video calls (WebRTC) require ultra-low encoding latency and universal hardware support, so H.264 remains a mandatory/core interoperability codec alongside VP8/VP9 and emerging AV1 support.<br>
+          <strong>Large-Scale Web Video Delivery &amp; Real-Time Conferencing (AV1 vs. H.264):</strong> High-volume streaming services such as YouTube and Netflix have deployed royalty-free <strong>AV1</strong> across browsers, mobile apps, and smart TVs to <strong>cut transmission bitrates</strong> and reduce buffering on constrained networks—especially for high-resolution VOD where heavy one-time encoding pays off across millions of views. By contrast, real-time browser video calls (<strong>WebRTC</strong>) require <strong>ultra-low encoding latency and universal hardware support</strong>, so <strong>H.264</strong> remains a mandatory/core interoperability codec alongside VP8/VP9 and emerging AV1 support.<br>
           Sources: <a href="https://doi.org/10.1109/JPROC.2021.3058584" target="_blank">Han et al., Proc. IEEE (2021)</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/WebRTC_codecs" target="_blank">MDN WebRTC Codecs Guide</a>.
         </li>
       </ol>
@@ -149,7 +149,7 @@
 
       <h2>Learning Reflection</h2>
       <p>
-        Researching this page showed me that video compression achieves over 100× data reduction not by compressing each picture in isolation, but by tracking motion across time with inter-frame prediction, motion vectors, and I/P/B frame hierarchies. A common misconception I had before this project was that a higher bitrate always means better video quality; in fact, bitrate only makes sense when paired with the codec, since HEVC or AV1 can match H.264's visual quality at much lower bitrates. However, a key limitation of newer codecs is their steep encoding complexity and reliance on hardware decoders for smooth battery-friendly playback. By checking Sullivan et al. (2012) directly, I verified that HEVC replaces H.264's fixed 16×16 macroblocks with recursive quadtree Coding Tree Units up to 64×64 specifically to target a 50% bit-rate reduction at equivalent perceptual quality.
+        Researching this page showed me that video compression achieves over 100× data reduction not by compressing each picture in isolation, but by tracking motion across time with inter-frame prediction, motion vectors, and I/P/B frame hierarchies. A common misconception I had before this project was that <strong>a higher bitrate always means better video quality</strong>; in fact, bitrate only makes sense when paired with the codec, since HEVC or AV1 can match H.264's visual quality at much lower bitrates. However, a key limitation of newer codecs is their <strong>steep encoding complexity and reliance on hardware decoders</strong> for smooth battery-friendly playback. By checking <strong>Sullivan et al. (2012)</strong> directly, I verified that HEVC replaces H.264's fixed 16×16 macroblocks with recursive quadtree Coding Tree Units up to <strong>64×64</strong> specifically to target a <strong>50% bit-rate reduction</strong> at equivalent perceptual quality.
       </p>
 
       <h2>AI and Source Use</h2>
