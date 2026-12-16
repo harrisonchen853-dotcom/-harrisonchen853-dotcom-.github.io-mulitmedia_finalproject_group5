@@ -1,4 +1,4 @@
-# mulitmedia_finalproject_group5
+# multimedia_finalproject_group5
 # Multimedia_Compression
 
 🌐 **Live Website (Home):** [Group 5 | Multimedia Compression Learning Hub](https://harrisonchen853-dotcom.github.io/-harrisonchen853-dotcom-.github.io-mulitmedia_finalproject_group5/)
