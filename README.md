@@ -6,7 +6,7 @@
 ## Topic, Learning objectives, Members, Navigation
 
 ### Topic
-Multimedia_Compression
+Multimedia Compression
 
 ### Learning objectives
 How multimedia information is encoded efficiently for storage and transmission.
